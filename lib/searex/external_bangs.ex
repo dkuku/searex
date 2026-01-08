@@ -17,6 +17,55 @@ defmodule Searex.ExternalBangs do
         }
       }
     }
+          TODO fix me
+          cat bang.js  | jq '.[:5]'                             ✔    main-otp-28 
+  [
+  {
+    "c": "Tech",
+    "d": "www.01net.com",
+    "r": 0,
+    "s": "01net",
+    "sc": "Downloads (apps)",
+    "t": "01net",
+    "u": "http://www.01net.com/recherche/recherche.php?searchstring={{{s}}}&chaine=home"
+  },
+  {
+    "c": "Entertainment",
+    "d": "www.bmw2002faq.com",
+    "r": 3,
+    "s": "BMW 2002 FAQ",
+    "sc": "Forum",
+    "t": "02faq",
+    "u": "https://www.bmw2002faq.com/search/?q={{{s}}}"
+  },
+  {
+    "c": "Entertainment",
+    "d": "boxofficemojo.com",
+    "r": 0,
+    "s": "Box Office Mojo",
+    "sc": "Movies",
+    "t": "0bo",
+    "u": "http://boxofficemojo.com/search/?q={{{s}}}"
+  },
+  {
+    "c": "Online Services",
+    "d": "0to255.com",
+    "r": 4,
+    "s": "0to255",
+    "sc": "Tools",
+    "t": "0to255",
+    "u": "http://0to255.com/{{{s}}}"
+  },
+  {
+    "c": "News",
+    "d": "1001boom.com",
+    "r": 0,
+    "s": "1001boom",
+    "sc": "Magazine",
+    "t": "1001",
+    "u": "http://1001boom.com/?s={{{s}}}"
+  }
+  ]
   """
   @leaf_key <<16>>
   @definition_separator <<1>>
@@ -29,16 +78,14 @@ defmodule Searex.ExternalBangs do
           optional(String.t()) => trie_node() | String.t()
         }
 
-  @doc """
-  Loads the external bangs database from the priv directory.
-  """
-  def get_db do
-    :searex
-    |> Application.app_dir("priv")
-    |> Path.join("/external_bangs.json")
-    |> File.read!()
-    |> Jason.decode!()
-  end
+  @bangs_db :searex
+            |> Application.app_dir("priv")
+            # |> Path.join("/bang.js")
+            |> Path.join("/external_bangs.json")
+            |> File.read!()
+            |> Jason.decode!()
+
+  def get_db, do: @bangs_db
 
   @doc """
   Retrieves a node from the trie structure based on the given bang.
@@ -54,32 +101,28 @@ defmodule Searex.ExternalBangs do
   defp get_node(node, <<letter, rest::binary>>, before, next) do
     new_next = next <> <<letter>>
 
-    cond do
-      is_map(node) && Map.has_key?(node, new_next) ->
+    case node do
+      %{^new_next => next_node} ->
         get_node(
-          node[new_next],
+          next_node,
           rest,
           before <> new_next,
           ""
         )
 
-      is_map(node) ->
-        # Try to find a partial match
-        {matching_key, matching_node} =
-          node
-          |> Map.to_list()
-          |> Enum.find(fn {key, _} ->
-            String.starts_with?(new_next <> rest, key)
-          end) || {nil, nil}
+      %{} = node ->
+        node
+        |> Enum.find(fn {key, _} -> String.starts_with?(new_next <> rest, key) end)
+        |> case do
+          nil ->
+            {node, before, new_next <> rest}
 
-        if matching_key do
-          remaining = String.slice(new_next <> rest, String.length(matching_key)..-1//1)
-          get_node(matching_node, remaining, before <> matching_key, "")
-        else
-          {node, before, new_next <> rest}
+          {matching_key, matching_node} ->
+            remaining = String.slice(new_next <> rest, String.length(matching_key)..-1//1)
+            get_node(matching_node, remaining, before <> matching_key, "")
         end
 
-      true ->
+      _ ->
         {node, before, new_next <> rest}
     end
   end
@@ -122,20 +165,21 @@ defmodule Searex.ExternalBangs do
     [url, rank] = String.split(bang_definition, @definition_separator)
 
     url =
-      cond do
-        String.starts_with?(url, "//") -> "https:" <> url
-        true -> url
+      if String.starts_with?(url, "//") do
+        "https:" <> url
+      else
+        url
       end
 
     url =
-      if query != "" do
-        String.replace(url, @query_placeholder, URI.encode_www_form(query))
-      else
+      if query == "" do
         uri = URI.parse(url)
         "#{uri.scheme}://#{uri.host}"
+      else
+        String.replace(url, @query_placeholder, URI.encode_www_form(query))
       end
 
-    rank = if rank != "", do: String.to_integer(rank), else: 0
+    rank = if rank == "", do: 0, else: String.to_integer(rank)
 
     {url, rank}
   end

@@ -24,3 +24,9 @@ searex-*.tar
 
 # Temporary files, for example, from tests.
 /tmp/
+/lib/searex/cache-dir
+/priv/cache
+.expert
+python
+engines_python
+test/cassettes

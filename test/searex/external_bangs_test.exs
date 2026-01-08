@@ -1,9 +1,9 @@
 defmodule Searex.ExternalBangsTest do
-  use ExUnit.Case, async: true
+  use SearexCase, async: false
 
-  doctest Searex.ExternalBangs
   alias Searex.ExternalBangs
 
+  doctest ExternalBangs
   @leaf_key <<16>>
   @definition_separator <<1>>
   @query_placeholder <<2>>

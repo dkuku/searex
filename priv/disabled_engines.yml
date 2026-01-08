@@ -1,0 +1,164 @@
+# Disabled Engines Configuration
+# 
+# This file lists engines that should be disabled at runtime.
+# Engines listed here will not be used in searches.
+#
+# Reasons for disabling:
+# - requires_api_key: Engine needs API key configuration
+# - requires_instance: Engine needs a self-hosted instance URL
+# - bot_protection: Site blocks automated requests
+# - geo_restricted: API only works from certain regions
+# - domain_unreachable: Site is down or domain changed
+# - api_changed: API format changed, needs update
+# - javascript_required: Site requires JavaScript rendering
+
+disabled_engines:
+  # Requires API key
+  - name: deep_l
+    reason: requires_api_key
+  - name: freesound
+    reason: requires_api_key
+  - name: pixabay
+    reason: requires_api_key
+  - name: podcastindex
+    reason: requires_api_key
+  - name: spotify
+    reason: requires_api_key
+  - name: unsplash
+    reason: requires_api_key
+  - name: wordnik
+    reason: requires_api_key
+  - name: core
+    reason: requires_api_key
+
+  # Requires self-hosted instance
+  - name: gitea
+    reason: requires_instance
+  - name: gogs
+    reason: requires_instance
+  - name: libretranslate
+    reason: requires_instance
+  - name: ollama
+    reason: requires_instance
+  - name: opensemantic
+    reason: requires_instance
+  - name: searx_engine
+    reason: requires_instance
+  - name: searxng_json
+    reason: requires_instance
+  - name: discourse
+    reason: requires_instance
+  - name: recoll
+    reason: requires_instance
+
+  # Bot protection / Cloudflare
+  - name: apk_mirror
+    reason: bot_protection
+  - name: duck_duck_go
+    reason: bot_protection
+  - name: imgur
+    reason: bot_protection
+  - name: vimeo
+    reason: bot_protection
+  - name: py_pi
+    reason: bot_protection
+  - name: mixcloud
+    reason: bot_protection
+  - name: svgrepo
+    reason: bot_protection
+  - name: mojeek
+    reason: bot_protection
+  - name: brave
+    reason: bot_protection
+  - name: startpage
+    reason: bot_protection
+  - name: bing
+    reason: bot_protection
+  - name: google
+    reason: bot_protection
+  - name: yahoo
+    reason: bot_protection
+  - name: wolframalpha
+    reason: bot_protection
+  - name: ansa
+    reason: bot_protection
+  - name: ina
+    reason: bot_protection
+  - name: ebay
+    reason: bot_protection
+  - name: x337
+    reason: bot_protection
+
+  # JavaScript required
+  - name: deviantart
+    reason: javascript_required
+  - name: imdb
+    reason: javascript_required
+  - name: pinterest
+    reason: javascript_required
+  - name: soundcloud
+    reason: javascript_required
+  - name: flickr_noapi
+    reason: javascript_required
+
+  # Geo-restricted
+  - name: bilibili
+    reason: geo_restricted
+  - name: yandex_music
+    reason: geo_restricted
+
+  # Domain unreachable / API unavailable
+  - name: solidtorrents
+    reason: domain_unreachable
+  - name: kickass
+    reason: domain_unreachable
+  - name: zlibrary
+    reason: domain_unreachable
+  - name: find_that_meme
+    reason: api_unavailable
+  - name: mwmbl
+    reason: api_unavailable
+  - name: selfhst
+    reason: api_unavailable
+  - name: piped
+    reason: api_unavailable
+  - name: fyyd
+    reason: connection_timeout
+
+  # API changed / needs update
+  - name: bitchute
+    reason: api_changed
+  - name: frinkiac
+    reason: api_changed
+  - name: openverse
+    reason: api_changed
+  - name: crossref
+    reason: api_changed
+  - name: jisho
+    reason: api_changed
+  - name: marginalia
+    reason: api_changed
+  - name: metacpan
+    reason: api_changed
+  - name: ninegag
+    reason: api_changed
+  - name: qwant
+    reason: api_changed
+
+  # Requires authentication
+  - name: bitbucket
+    reason: requires_auth
+  - name: git_hub
+    reason: rate_limited
+  - name: git_hub_code
+    reason: requires_auth
+  - name: git_lab
+    reason: api_validation_error
+
+  # Special access required
+  - name: ahmia
+    reason: onion_network
+  - name: rumble
+    reason: redirect_loop
+  - name: tineye
+    reason: requires_image_url
