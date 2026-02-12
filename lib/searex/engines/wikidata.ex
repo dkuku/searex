@@ -5,39 +5,11 @@ defmodule Searex.Engines.Wikidata do
 
   See: https://www.wikidata.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://www.wikidata.org"
-
-  @impl true
-  def tags, do: ~w[general knowledge]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.wikidata.org",
-      wikidata_id: "Q2013",
-      official_api_documentation: "https://www.wikidata.org/w/api.php",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["general"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: true,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

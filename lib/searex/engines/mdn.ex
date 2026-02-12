@@ -5,39 +5,11 @@ defmodule Searex.Engines.Mdn do
 
   See: https://developer.mozilla.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://developer.mozilla.org/api/v1/search"
-
-  @impl true
-  def tags, do: ~w[it documentation web]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://developer.mozilla.org/",
-      wikidata_id: "Q3273508",
-      official_api_documentation: "https://developer.mozilla.org/en-US/docs/MDN/Contribute",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["it"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: true,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

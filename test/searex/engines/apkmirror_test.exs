@@ -4,39 +4,6 @@ defmodule Searex.Engines.ApkMirrorTest do
   alias Searex.Engines.ApkMirror
   alias Searex.Results.SearchResult
 
-  describe "tags/0" do
-    test "returns expected tags" do
-      assert ApkMirror.tags() == ~w[files apps android]
-    end
-  end
-
-  describe "about/0" do
-    test "returns correct about information" do
-      about = ApkMirror.about()
-
-      assert about.website == "https://www.apkmirror.com"
-      assert about.wikidata_id == nil
-      assert about.official_api_documentation == nil
-      assert about.use_official_api == false
-      assert about.require_api_key == false
-      assert about.results == "HTML"
-    end
-  end
-
-  describe "config/0" do
-    test "returns correct configuration" do
-      config = ApkMirror.config()
-
-      assert config.paging == true
-      assert config.time_range_support == false
-      assert config.categories == ["files", "apps"]
-      assert config.results_per_page == 10
-      assert config.safesearch == false
-      assert config.language_support == false
-      assert config.max_page == 10
-    end
-  end
-
   describe "parse_request/3" do
     test "returns suggestions for query" do
       with_cassette "apkmirror_osm" do

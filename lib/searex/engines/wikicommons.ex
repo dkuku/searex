@@ -5,39 +5,11 @@ defmodule Searex.Engines.Wikicommons do
 
   See: https://commons.wikimedia.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Image
 
   @api_url "https://commons.wikimedia.org/w/api.php"
-
-  @impl true
-  def tags, do: ~w[images media files]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://commons.wikimedia.org/",
-      wikidata_id: "Q565",
-      official_api_documentation: "https://commons.wikimedia.org/w/api.php",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["images"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

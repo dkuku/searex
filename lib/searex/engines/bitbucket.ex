@@ -2,38 +2,10 @@ defmodule Searex.Engines.Bitbucket do
   @moduledoc """
   Bitbucket repository search engine implementation using Bitbucket Cloud API
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
-
-  @impl true
-  def tags, do: ~w[it repositories bitbucket]
   @url "https://api.bitbucket.org/2.0/repositories"
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://bitbucket.org",
-      wikidata_id: "Q2493781",
-      official_api_documentation: "https://developer.atlassian.com/cloud/bitbucket/rest/intro/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["it", "repositories"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: true,
-      max_page: 50
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

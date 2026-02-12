@@ -5,39 +5,11 @@ defmodule Searex.Engines.Yep do
 
   See: https://yep.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://api.yep.com"
-
-  @impl true
-  def tags, do: ~w[general web]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://yep.com/",
-      wikidata_id: nil,
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["general"],
-      results_per_page: 20,
-      safesearch: true,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

@@ -5,39 +5,11 @@ defmodule Searex.Engines.Ninegag do
 
   See: https://9gag.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://9gag.com"
-
-  @impl true
-  def tags, do: ~w[social images memes]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://9gag.com/",
-      wikidata_id: "Q277421",
-      official_api_documentation: nil,
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["social media"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

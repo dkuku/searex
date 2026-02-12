@@ -5,39 +5,11 @@ defmodule Searex.Engines.CccMedia do
 
   See: https://media.ccc.de
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://api.media.ccc.de"
-
-  @impl true
-  def tags, do: ~w[videos it conferences]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://media.ccc.de",
-      wikidata_id: nil,
-      official_api_documentation: "https://github.com/voc/voctoweb",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["videos"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

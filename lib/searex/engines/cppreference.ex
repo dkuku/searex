@@ -5,39 +5,11 @@ defmodule Searex.Engines.Cppreference do
 
   See: https://en.cppreference.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://en.cppreference.com"
-
-  @impl true
-  def tags, do: ~w[it programming cpp documentation]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://en.cppreference.com/",
-      wikidata_id: nil,
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["it"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

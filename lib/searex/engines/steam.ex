@@ -5,40 +5,11 @@ defmodule Searex.Engines.Steam do
 
   See: https://store.steampowered.com/
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://store.steampowered.com"
-
-  @impl true
-  def tags, do: ~w[games software apps]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://store.steampowered.com/",
-      wikidata_id: "Q337535",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "JSON",
-      status: :working
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: [],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

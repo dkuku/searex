@@ -2,38 +2,10 @@ defmodule Searex.Engines.DuckDuckGo do
   @moduledoc """
   DuckDuckGo search engine implementation
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
-
-  @impl true
-  def tags, do: ~w[general web]
   @url "https://html.duckduckgo.com/html"
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://duckduckgo.com",
-      wikidata_id: "Q12805",
-      official_api_documentation: "https://api.duckduckgo.com/api",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["general", "web"],
-      results_per_page: 30,
-      safesearch: true,
-      language_support: true,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

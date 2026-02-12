@@ -5,39 +5,11 @@ defmodule Searex.Engines.LibRs do
 
   See: https://lib.rs
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Package
 
   @base_url "https://lib.rs"
-
-  @impl true
-  def tags, do: ~w[it packages rust]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://lib.rs",
-      wikidata_id: "Q113486010",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["it", "packages"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

@@ -6,40 +6,12 @@ defmodule Searex.Engines.Freesound do
   See: https://freesound.org
   Requires API key for full functionality.
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://freesound.org/apiv2/search/text/"
   @api_key System.get_env("FREESOUND_API_KEY", "")
-
-  @impl true
-  def tags, do: ~w[music audio sound]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://freesound.org",
-      wikidata_id: "Q835703",
-      official_api_documentation: "https://freesound.org/docs/api",
-      use_official_api: true,
-      require_api_key: true,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["music", "audio"],
-      results_per_page: 15,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

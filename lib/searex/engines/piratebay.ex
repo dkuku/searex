@@ -5,7 +5,7 @@ defmodule Searex.Engines.Piratebay do
 
   See: https://thepiratebay.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
@@ -17,34 +17,6 @@ defmodule Searex.Engines.Piratebay do
     "udp://tracker.opentrackr.org:1337",
     "udp://tracker.leechers-paradise.org:6969/announce"
   ]
-
-  @impl true
-  def tags, do: ~w[files torrents]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://thepiratebay.org",
-      wikidata_id: "Q22663",
-      official_api_documentation: "https://apibay.org/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["files"],
-      results_per_page: 100,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

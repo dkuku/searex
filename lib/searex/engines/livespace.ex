@@ -5,39 +5,11 @@ defmodule Searex.Engines.Livespace do
 
   See: https://live.space
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://backend.live.space/search/public/stream"
-
-  @impl true
-  def tags, do: ~w[videos streaming live]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://live.space",
-      wikidata_id: nil,
-      official_api_documentation: nil,
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["videos"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

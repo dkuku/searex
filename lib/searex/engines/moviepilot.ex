@@ -5,39 +5,11 @@ defmodule Searex.Engines.Moviepilot do
 
   See: https://www.moviepilot.de
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://www.moviepilot.de"
-
-  @impl true
-  def tags, do: ~w[movies german]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.moviepilot.de",
-      wikidata_id: "Q1508561",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["movies"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

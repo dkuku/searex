@@ -6,35 +6,6 @@ defmodule Searex.Engines.ForgejoTest do
 
   @moduletag :integration
 
-  describe "about/0" do
-    test "returns engine information" do
-      about = Forgejo.about()
-
-      assert about.website == "https://forgejo.org"
-      assert about.wikidata_id == "Q115214267"
-      assert about.use_official_api == true
-      assert about.require_api_key == false
-      assert about.results == "JSON"
-    end
-  end
-
-  describe "config/0" do
-    test "returns engine configuration" do
-      config = Forgejo.config()
-
-      assert config.paging == true
-      assert config.categories == ["it", "repositories"]
-      assert config.results_per_page == 30
-      assert config.max_page == 50
-    end
-  end
-
-  describe "tags/0" do
-    test "returns correct tags" do
-      assert Forgejo.tags() == ~w[it repositories forgejo]
-    end
-  end
-
   describe "request/2" do
     test "makes successful request to default Forgejo instance (Codeberg)" do
       with_cassette "forgejo_default_searex" do

@@ -5,39 +5,11 @@ defmodule Searex.Engines.GooglePlay do
 
   See: https://play.google.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://play.google.com"
-
-  @impl true
-  def tags, do: ~w[apps android]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://play.google.com/",
-      wikidata_id: "Q79576",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["apps"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: true,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

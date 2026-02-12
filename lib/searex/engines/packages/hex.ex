@@ -3,37 +3,9 @@ defmodule Searex.Engines.Packages.Hex do
   Hex search engine
   """
 
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Package
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://hex.pm",
-      wikidata_id: "Q17000326",
-      official_api_documentation: "https://hex.pm/docs/api",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["packages", "elixir"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 50
-    }
-  end
-
-  @impl true
-  def tags, do: ~w[it packages elixir hex]
   @uri "https://hex.pm/api/packages/"
   def query(query, _params) do
     [search: query]

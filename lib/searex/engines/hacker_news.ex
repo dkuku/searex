@@ -2,39 +2,11 @@ defmodule Searex.Engines.HackerNews do
   @moduledoc """
   Hacker News search using Algolia API.
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://hn.algolia.com/api/v1"
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://news.ycombinator.com/",
-      wikidata_id: "Q686797",
-      official_api_documentation: "https://hn.algolia.com/api",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: true,
-      categories: ["it"],
-      results_per_page: 30,
-      safesearch: false,
-      language_support: false,
-      max_page: 50
-    }
-  end
-
-  @impl true
-  def tags, do: ~w[news hackernews programming]
 
   @impl true
   def request(query, params \\ %{}) do

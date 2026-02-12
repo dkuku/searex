@@ -5,39 +5,11 @@ defmodule Searex.Engines.Imgur do
 
   See: https://imgur.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Image
 
   @base_url "https://imgur.com"
-
-  @impl true
-  def tags, do: ~w[images memes]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://imgur.com",
-      wikidata_id: "Q355022",
-      official_api_documentation: "https://apidocs.imgur.com/",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: true,
-      categories: ["images"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

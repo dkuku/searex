@@ -5,39 +5,11 @@ defmodule Searex.Engines.Qwant do
 
   See: https://www.qwant.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://api.qwant.com/v3"
-
-  @impl true
-  def tags, do: ~w[general web]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.qwant.com/",
-      wikidata_id: "Q14657870",
-      official_api_documentation: nil,
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["general"],
-      results_per_page: 10,
-      safesearch: true,
-      language_support: true,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

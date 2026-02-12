@@ -5,39 +5,11 @@ defmodule Searex.Engines.Zlibrary do
 
   See: https://z-lib.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://z-lib.org"
-
-  @impl true
-  def tags, do: ~w[books ebooks]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://z-lib.org/",
-      wikidata_id: "Q104863330",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["books"],
-      results_per_page: 50,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

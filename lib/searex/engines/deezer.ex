@@ -5,40 +5,12 @@ defmodule Searex.Engines.Deezer do
 
   See: https://deezer.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://api.deezer.com/search"
   @iframe_base "https://www.deezer.com/plugins/player?type=tracks&id="
-
-  @impl true
-  def tags, do: ~w[music audio streaming]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://deezer.com",
-      wikidata_id: "Q602243",
-      official_api_documentation: "https://developers.deezer.com/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["music"],
-      results_per_page: 25,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

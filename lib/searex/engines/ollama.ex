@@ -5,39 +5,11 @@ defmodule Searex.Engines.Ollama do
 
   See: https://ollama.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://ollama.com"
-
-  @impl true
-  def tags, do: ~w[it repos ai models]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://ollama.com",
-      wikidata_id: "Q124636097",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["it", "repos"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

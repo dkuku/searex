@@ -2,39 +2,11 @@ defmodule Searex.Engines.Opensemantic do
   @moduledoc """
   Open Semantic Search engine implementation
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "http://localhost:8983/solr/opensemanticsearch/"
-
-  @impl true
-  def tags, do: ~w[files documents search]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.opensemanticsearch.org/",
-      wikidata_id: nil,
-      official_api_documentation: "https://www.opensemanticsearch.org/dev",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["files"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

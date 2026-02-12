@@ -5,39 +5,11 @@ defmodule Searex.Engines.MicrosoftLearn do
 
   See: https://learn.microsoft.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://learn.microsoft.com/api/search"
-
-  @impl true
-  def tags, do: ~w[it documentation microsoft]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://learn.microsoft.com",
-      wikidata_id: "Q123663245",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["it"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: true,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

@@ -4,41 +4,6 @@ defmodule Searex.Engines.SvgrepoTest do
   alias Searex.Engines.Svgrepo
   alias Searex.Results.Image
 
-  describe "tags/0" do
-    test "returns expected tags" do
-      assert Svgrepo.tags() == ~w[images icons svg]
-    end
-  end
-
-  describe "about/0" do
-    test "returns correct about information" do
-      about = Svgrepo.about()
-
-      assert about.website == "https://www.svgrepo.com"
-      assert about.wikidata_id == "Q5419374"
-      assert about.official_api_documentation == "https://www.svgrepo.com/api"
-      assert about.use_official_api == false
-      assert about.require_api_key == false
-      assert about.results == "HTML"
-      assert about.status == :broken
-      assert about.skip_reason == "Bot protection"
-    end
-  end
-
-  describe "config/0" do
-    test "returns correct configuration" do
-      config = Svgrepo.config()
-
-      assert config.paging == true
-      assert config.time_range_support == false
-      assert config.categories == ["images", "icons"]
-      assert config.results_per_page == 20
-      assert config.safesearch == false
-      assert config.language_support == false
-      assert config.max_page == 10
-    end
-  end
-
   describe "response/1" do
     test "parses svgrepo HTML response correctly" do
       mock_html = """

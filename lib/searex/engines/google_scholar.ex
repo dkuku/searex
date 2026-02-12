@@ -5,39 +5,11 @@ defmodule Searex.Engines.GoogleScholar do
 
   See: https://scholar.google.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://scholar.google.com"
-
-  @impl true
-  def tags, do: ~w[science academic papers]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://scholar.google.com",
-      wikidata_id: "Q494817",
-      official_api_documentation: "https://developers.google.com/custom-search",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: true,
-      categories: ["science"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: true,
-      max_page: 50
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

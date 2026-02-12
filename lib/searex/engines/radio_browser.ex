@@ -5,39 +5,11 @@ defmodule Searex.Engines.RadioBrowser do
 
   See: https://www.radio-browser.info
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://de1.api.radio-browser.info"
-
-  @impl true
-  def tags, do: ~w[music radio]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.radio-browser.info/",
-      wikidata_id: "Q111664849",
-      official_api_documentation: "https://de1.api.radio-browser.info/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["music"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: true,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

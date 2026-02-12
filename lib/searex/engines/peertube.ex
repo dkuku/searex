@@ -5,39 +5,11 @@ defmodule Searex.Engines.Peertube do
 
   See: https://sepiasearch.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://sepiasearch.org"
-
-  @impl true
-  def tags, do: ~w[videos]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://sepiasearch.org/",
-      wikidata_id: "Q107527373",
-      official_api_documentation: "https://docs.joinpeertube.org/api-rest-reference.html",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: true,
-      categories: ["videos"],
-      results_per_page: 10,
-      safesearch: true,
-      language_support: true,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

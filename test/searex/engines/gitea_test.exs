@@ -6,35 +6,6 @@ defmodule Searex.Engines.GiteaTest do
 
   @moduletag :integration
 
-  describe "about/0" do
-    test "returns engine information" do
-      about = Gitea.about()
-
-      assert about.website == "https://gitea.com"
-      assert about.wikidata_id == "Q34267934"
-      assert about.use_official_api == true
-      assert about.require_api_key == false
-      assert about.results == "JSON"
-    end
-  end
-
-  describe "config/0" do
-    test "returns engine configuration" do
-      config = Gitea.config()
-
-      assert config.paging == true
-      assert config.categories == ["it", "repositories"]
-      assert config.results_per_page == 30
-      assert config.max_page == 50
-    end
-  end
-
-  describe "tags/0" do
-    test "returns correct tags" do
-      assert Gitea.tags() == ~w[it repositories gitea]
-    end
-  end
-
   describe "request/2" do
     test "makes successful request to Gitea API" do
       with_cassette "gitea_elixir" do

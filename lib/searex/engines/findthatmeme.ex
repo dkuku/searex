@@ -5,39 +5,11 @@ defmodule Searex.Engines.FindThatMeme do
 
   See: https://findthatmeme.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Image
 
   @api_url "https://findthatmeme.com/api/v1/search"
-
-  @impl true
-  def tags, do: ~w[images memes]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://findthatmeme.com",
-      wikidata_id: nil,
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["images"],
-      results_per_page: 50,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

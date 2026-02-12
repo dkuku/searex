@@ -6,35 +6,6 @@ defmodule Searex.Engines.CodebergTest do
 
   @moduletag :integration
 
-  describe "about/0" do
-    test "returns engine information" do
-      about = Codeberg.about()
-
-      assert about.website == "https://codeberg.org"
-      assert about.wikidata_id == "Q78877535"
-      assert about.use_official_api == true
-      assert about.require_api_key == false
-      assert about.results == "JSON"
-    end
-  end
-
-  describe "config/0" do
-    test "returns engine configuration" do
-      config = Codeberg.config()
-
-      assert config.paging == true
-      assert config.categories == ["it", "repositories"]
-      assert config.results_per_page == 30
-      assert config.max_page == 50
-    end
-  end
-
-  describe "tags/0" do
-    test "returns correct tags" do
-      assert Codeberg.tags() == ~w[it repositories codeberg forgejo]
-    end
-  end
-
   describe "request/2" do
     test "makes successful request to Codeberg API" do
       with_cassette "codeberg_searex" do

@@ -7,39 +7,11 @@ defmodule Searex.Engines.Mwmbl do
 
   See: https://github.com/mwmbl/mwmbl
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://api.mwmbl.org/api/v1"
-
-  @impl true
-  def tags, do: ~w[general web]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://github.com/mwmbl/mwmbl",
-      wikidata_id: nil,
-      official_api_documentation: nil,
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["general"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

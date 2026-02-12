@@ -5,37 +5,9 @@ defmodule Searex.Engines.Torznab do
 
   See: https://torznab.github.io/spec-1.3-draft/index.html
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
-
-  @impl true
-  def tags, do: ~w[torrents files]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://torznab.github.io/",
-      wikidata_id: nil,
-      official_api_documentation: "https://torznab.github.io/spec-1.3-draft/index.html",
-      use_official_api: true,
-      require_api_key: true,
-      results: "XML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["files"],
-      results_per_page: 100,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

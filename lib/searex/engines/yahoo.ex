@@ -5,39 +5,11 @@ defmodule Searex.Engines.Yahoo do
 
   See: https://search.yahoo.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://search.yahoo.com"
-
-  @impl true
-  def tags, do: ~w[general web]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://search.yahoo.com/",
-      wikidata_id: "Q183",
-      official_api_documentation: "https://developer.yahoo.com/api/",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: true,
-      categories: ["general"],
-      results_per_page: 10,
-      safesearch: true,
-      language_support: true,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

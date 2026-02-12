@@ -4,36 +4,6 @@ defmodule Searex.Engines.SearxngJsonTest do
   alias Searex.Engines.SearxngJson
   alias Searex.Results.SearchResult
 
-  describe "about/0" do
-    test "returns engine information" do
-      about = SearxngJson.about()
-
-      assert about.website == "https://docs.searxng.org/"
-      assert about.wikidata_id == nil
-      assert about.use_official_api == true
-      assert about.require_api_key == false
-      assert about.results == "JSON"
-    end
-  end
-
-  describe "config/0" do
-    test "returns engine configuration" do
-      config = SearxngJson.config()
-
-      assert config.paging == true
-      assert config.time_range_support == true
-      assert config.categories == ["general", "web"]
-      assert config.safesearch == true
-      assert config.language_support == true
-    end
-  end
-
-  describe "tags/0" do
-    test "returns correct tags" do
-      assert SearxngJson.tags() == ~w[general web]
-    end
-  end
-
   describe "response/1" do
     test "parses searxng JSON response correctly" do
       mock_response = %{

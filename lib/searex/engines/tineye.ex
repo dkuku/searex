@@ -5,39 +5,11 @@ defmodule Searex.Engines.Tineye do
 
   See: https://tineye.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://tineye.com"
-
-  @impl true
-  def tags, do: ~w[images reverse]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://tineye.com/",
-      wikidata_id: "Q2382170",
-      official_api_documentation: "https://services.tineye.com/developers/tineyeapi",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["images"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

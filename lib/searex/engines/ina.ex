@@ -5,39 +5,11 @@ defmodule Searex.Engines.Ina do
 
   See: https://www.ina.fr
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://www.ina.fr"
-
-  @impl true
-  def tags, do: ~w[videos archives french]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.ina.fr/",
-      wikidata_id: "Q1665109",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["videos"],
-      results_per_page: 12,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

@@ -5,40 +5,12 @@ defmodule Searex.Engines.DockerHub do
 
   See: https://hub.docker.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Package
 
   @base_url "https://hub.docker.com"
   @page_size 10
-
-  @impl true
-  def tags, do: ~w[it packages docker containers]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://hub.docker.com",
-      wikidata_id: "Q100769064",
-      official_api_documentation: "https://docs.docker.com/registry/spec/api/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["it", "packages"],
-      results_per_page: @page_size,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

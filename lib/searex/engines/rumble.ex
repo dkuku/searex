@@ -5,39 +5,11 @@ defmodule Searex.Engines.Rumble do
 
   See: https://rumble.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://rumble.com"
-
-  @impl true
-  def tags, do: ~w[videos]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://rumble.com/",
-      wikidata_id: "Q104765127",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["videos"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

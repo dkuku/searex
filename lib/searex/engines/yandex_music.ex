@@ -6,40 +6,12 @@ defmodule Searex.Engines.YandexMusic do
   Note: Only available in select countries.
   See: https://music.yandex.ru
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://music.yandex.ru"
   @search_url "#{@base_url}/handlers/music-search.jsx"
-
-  @impl true
-  def tags, do: ~w[music audio russian]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://music.yandex.ru",
-      wikidata_id: "Q4537983",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["music"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

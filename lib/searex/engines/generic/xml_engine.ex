@@ -22,11 +22,29 @@ defmodule Searex.Engines.Generic.XmlEngine do
   ### XPath Selectors (for XML)
   - `results_xpath` - XPath to select result containers
   - `url_xpath` - XPath to extract result URL
+  - `url_template` - URL template with `{field}` placeholders
   - `title_xpath` - XPath to extract result title
   - `content_xpath` - XPath to extract result content/description
+  - `author_xpath` - XPath to extract result author
+  - `published_xpath` - XPath to extract published date
+  - `published_date_format` - Date format: "iso8601" (default), "unix_timestamp", "rfc2822"
+  - `metadata_template` - Template string with `{field}` placeholders for metadata
   - `thumbnail_xpath` - XPath to extract thumbnail URL
   - `suggestion_xpath` - XPath to extract search suggestions
-  - `published_xpath` - XPath to extract published date
+
+  ### Result Type
+  - `result_type` - Controls which struct is built: "search_result" (default), "image", "package"
+
+  ### Image-specific xpaths (when result_type: image)
+  - `img_src_xpath` - XPath to full image URL
+  - `width_xpath` - XPath to image width
+  - `height_xpath` - XPath to image height
+
+  ### Package-specific xpaths (when result_type: package)
+  - `package_name_xpath` - XPath to package name
+  - `version_xpath` - XPath to package version
+  - `licenses_xpath` - XPath to licenses
+  - `keywords_xpath` - XPath to keywords
 
   ## Example YAML Configuration
 
@@ -43,6 +61,7 @@ defmodule Searex.Engines.Generic.XmlEngine do
 
   import SweetXml
 
+  alias Searex.Engines.Generic.ResultBuilder
   alias Searex.Results.SearchResult
 
   @type config :: %{
@@ -57,11 +76,23 @@ defmodule Searex.Engines.Generic.XmlEngine do
           first_page_num: integer(),
           results_xpath: String.t() | nil,
           url_xpath: String.t() | nil,
+          url_template: String.t() | nil,
           title_xpath: String.t() | nil,
           content_xpath: String.t() | nil,
+          author_xpath: String.t() | nil,
+          published_xpath: String.t() | nil,
+          published_date_format: String.t() | nil,
+          metadata_template: String.t() | nil,
           thumbnail_xpath: String.t() | nil,
           suggestion_xpath: String.t() | nil,
-          published_xpath: String.t() | nil,
+          result_type: String.t(),
+          img_src_xpath: String.t() | nil,
+          width_xpath: String.t() | nil,
+          height_xpath: String.t() | nil,
+          package_name_xpath: String.t() | nil,
+          version_xpath: String.t() | nil,
+          licenses_xpath: String.t() | nil,
+          keywords_xpath: String.t() | nil,
           categories: list(String.t()),
           shortcut: String.t() | nil,
           timeout: float(),
@@ -78,11 +109,23 @@ defmodule Searex.Engines.Generic.XmlEngine do
     first_page_num: 1,
     results_xpath: nil,
     url_xpath: nil,
+    url_template: nil,
     title_xpath: nil,
     content_xpath: nil,
+    author_xpath: nil,
+    published_xpath: nil,
+    published_date_format: nil,
+    metadata_template: nil,
     thumbnail_xpath: nil,
     suggestion_xpath: nil,
-    published_xpath: nil,
+    result_type: "search_result",
+    img_src_xpath: nil,
+    width_xpath: nil,
+    height_xpath: nil,
+    package_name_xpath: nil,
+    version_xpath: nil,
+    licenses_xpath: nil,
+    keywords_xpath: nil,
     categories: [],
     shortcut: nil,
     timeout: 3.0,
@@ -220,37 +263,31 @@ defmodule Searex.Engines.Generic.XmlEngine do
   end
 
   defp extract_result_from_node(config, node) do
-    url = extract_xpath_text(node, config.url_xpath)
-    title = extract_xpath_text(node, config.title_xpath)
+    fields = %{
+      url: extract_xpath_text(node, config.url_xpath),
+      title: extract_xpath_text(node, config.title_xpath),
+      content: extract_xpath_text(node, config.content_xpath),
+      author: extract_xpath_text(node, config[:author_xpath]),
+      published_date: extract_xpath_text(node, config.published_xpath),
+      thumbnail: extract_xpath_text(node, config.thumbnail_xpath),
+      img_src: extract_xpath_text(node, config[:img_src_xpath]),
+      width: extract_xpath_text(node, config[:width_xpath]),
+      height: extract_xpath_text(node, config[:height_xpath]),
+      package_name: extract_xpath_text(node, config[:package_name_xpath]),
+      version: extract_xpath_text(node, config[:version_xpath]),
+      licenses: extract_xpath_text(node, config[:licenses_xpath]),
+      keywords: extract_xpath_text(node, config[:keywords_xpath])
+    }
 
-    if url && title do
-      content = extract_xpath_text(node, config.content_xpath) || ""
-      thumbnail = extract_xpath_text(node, config.thumbnail_xpath)
-      published = extract_xpath_text(node, config.published_xpath)
+    # Clean up text fields
+    fields =
+      Map.new(fields, fn
+        {k, v} when is_binary(v) -> {k, clean_text(v)}
+        {k, v} when is_list(v) -> {k, v |> to_string() |> clean_text()}
+        pair -> pair
+      end)
 
-      result = %SearchResult{
-        url: clean_text(url),
-        title: clean_text(title),
-        content: clean_text(content),
-        engine: config[:name] || "xml_engine"
-      }
-
-      result =
-        if thumbnail do
-          %{result | thumbnail: clean_text(thumbnail)}
-        else
-          result
-        end
-
-      if published do
-        case parse_datetime(published) do
-          {:ok, datetime} -> %{result | published_date: datetime}
-          _ -> result
-        end
-      else
-        result
-      end
-    end
+    ResultBuilder.build(fields, config)
   end
 
   defp extract_xpath_text(_node, nil), do: nil
@@ -301,11 +338,4 @@ defmodule Searex.Engines.Generic.XmlEngine do
 
   defp clean_text(text) when is_list(text), do: text |> to_string() |> clean_text()
   defp clean_text(_), do: ""
-
-  defp parse_datetime(date_string) do
-    case DateTime.from_iso8601(date_string) do
-      {:ok, datetime, _offset} -> {:ok, datetime}
-      _ -> :error
-    end
-  end
 end

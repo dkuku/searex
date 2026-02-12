@@ -5,39 +5,11 @@ defmodule Searex.Engines.Chefkoch do
 
   See: https://www.chefkoch.de
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://api.chefkoch.de/v2/search/recipe"
-
-  @impl true
-  def tags, do: ~w[recipes food german]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.chefkoch.de",
-      wikidata_id: "Q1067349",
-      official_api_documentation: nil,
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["recipes"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

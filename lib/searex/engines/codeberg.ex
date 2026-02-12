@@ -2,38 +2,10 @@ defmodule Searex.Engines.Codeberg do
   @moduledoc """
   Codeberg repository search engine implementation using Forgejo API
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
-
-  @impl true
-  def tags, do: ~w[it repositories codeberg forgejo]
   @url "https://codeberg.org/api/v1/repos/search"
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://codeberg.org",
-      wikidata_id: "Q78877535",
-      official_api_documentation: "https://codeberg.org/api/swagger",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["it", "repositories"],
-      results_per_page: 30,
-      safesearch: false,
-      language_support: false,
-      max_page: 50
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

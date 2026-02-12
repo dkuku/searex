@@ -6,35 +6,6 @@ defmodule Searex.Engines.GitLabTest do
 
   @moduletag :integration
 
-  describe "about/0" do
-    test "returns engine information" do
-      about = GitLab.about()
-
-      assert about.website == "https://gitlab.com"
-      assert about.wikidata_id == "Q16639197"
-      assert about.use_official_api == true
-      assert about.require_api_key == false
-      assert about.results == "JSON"
-    end
-  end
-
-  describe "config/0" do
-    test "returns engine configuration" do
-      config = GitLab.config()
-
-      assert config.paging == true
-      assert config.categories == ["it", "repositories"]
-      assert config.results_per_page == 20
-      assert config.max_page == 50
-    end
-  end
-
-  describe "tags/0" do
-    test "returns correct tags" do
-      assert GitLab.tags() == ~w[it repositories gitlab]
-    end
-  end
-
   describe "response/1" do
     test "parses GitLab API response correctly" do
       mock_response = [

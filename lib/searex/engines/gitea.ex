@@ -2,38 +2,10 @@ defmodule Searex.Engines.Gitea do
   @moduledoc """
   Gitea repository search engine implementation using Gitea API
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
-
-  @impl true
-  def tags, do: ~w[it repositories gitea]
   @url "https://gitea.com/api/v1/repos/search"
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://gitea.com",
-      wikidata_id: "Q34267934",
-      official_api_documentation: "https://docs.gitea.io/en-us/api-usage/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["it", "repositories"],
-      results_per_page: 30,
-      safesearch: false,
-      language_support: false,
-      max_page: 50
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

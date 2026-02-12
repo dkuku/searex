@@ -3,40 +3,12 @@ defmodule Searex.Engines.Forgejo do
   Forgejo repository search engine implementation using Forgejo API
   This is a generic Forgejo engine that can be configured for different instances
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
-  @impl true
-  def tags, do: ~w[it repositories forgejo]
-
   # Default to codeberg.org which runs Forgejo, but this can be configured
   @default_instance "https://codeberg.org"
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://forgejo.org",
-      wikidata_id: "Q115214267",
-      official_api_documentation: "https://forgejo.org/docs/latest/user/api-usage/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["it", "repositories"],
-      results_per_page: 30,
-      safesearch: false,
-      language_support: false,
-      max_page: 50
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

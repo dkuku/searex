@@ -5,39 +5,11 @@ defmodule Searex.Engines.Openstreetmap do
 
   See: https://www.openstreetmap.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://nominatim.openstreetmap.org"
-
-  @impl true
-  def tags, do: ~w[map location]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.openstreetmap.org/",
-      wikidata_id: "Q936",
-      official_api_documentation: "https://nominatim.org/release-docs/develop/api/Search/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["map"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: true,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

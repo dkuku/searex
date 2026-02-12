@@ -5,39 +5,11 @@ defmodule Searex.Engines.AnnasArchive do
 
   See: https://annas-archive.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://annas-archive.org"
-
-  @impl true
-  def tags, do: ~w[books files ebooks]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://annas-archive.org/",
-      wikidata_id: "Q115288326",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["files", "books"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: true,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

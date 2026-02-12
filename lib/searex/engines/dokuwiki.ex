@@ -5,37 +5,9 @@ defmodule Searex.Engines.Dokuwiki do
 
   See: https://www.dokuwiki.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
-
-  @impl true
-  def tags, do: ~w[wiki documentation]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.dokuwiki.org/",
-      wikidata_id: "Q851864",
-      official_api_documentation: "https://www.dokuwiki.org/devel:xmlrpc",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["general"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

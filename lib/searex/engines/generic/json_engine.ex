@@ -23,11 +23,32 @@ defmodule Searex.Engines.Generic.JsonEngine do
   - `results_query` - Path to results array
   - `url_query` - Path to result URL
   - `url_prefix` - Prefix to prepend to URLs
+  - `url_template` - URL template with `{field}` placeholders
   - `title_query` - Path to result title
   - `content_query` - Path to result content
+  - `author_query` - Path to result author
+  - `published_date_query` - Path to published date
+  - `published_date_format` - Date format: "iso8601" (default), "unix_timestamp", "rfc2822"
+  - `metadata_template` - Template string with `{field}` placeholders for metadata
   - `thumbnail_query` - Path to result thumbnail
   - `thumbnail_prefix` - Prefix to prepend to thumbnails
   - `suggestion_query` - Path to suggestions
+
+  ### Result Type
+  - `result_type` - Controls which struct is built: "search_result" (default), "image", "package"
+
+  ### Image-specific queries (when result_type: image)
+  - `img_src_query` - Path to full image URL
+  - `width_query` - Path to image width
+  - `height_query` - Path to image height
+
+  ### Package-specific queries (when result_type: package)
+  - `package_name_query` - Path to package name
+  - `version_query` - Path to package version
+  - `licenses_query` - Path to licenses
+  - `keywords_query` - Path to keywords
+  - `maintainers_query` - Path to maintainers
+  - `repository_query` - Path to repository URL
 
   ### Response Processing
   - `title_html_to_text` - Strip HTML from titles (default: false)
@@ -46,6 +67,7 @@ defmodule Searex.Engines.Generic.JsonEngine do
         content_query: summary
   """
 
+  alias Searex.Engines.Generic.ResultBuilder
   alias Searex.Results.SearchResult
 
   @type config :: %{
@@ -61,11 +83,26 @@ defmodule Searex.Engines.Generic.JsonEngine do
           results_query: String.t() | nil,
           url_query: String.t() | nil,
           url_prefix: String.t(),
+          url_template: String.t() | nil,
           title_query: String.t() | nil,
           content_query: String.t() | nil,
+          author_query: String.t() | nil,
+          published_date_query: String.t() | nil,
+          published_date_format: String.t() | nil,
+          metadata_template: String.t() | nil,
           thumbnail_query: String.t() | nil,
           thumbnail_prefix: String.t(),
           suggestion_query: String.t() | nil,
+          result_type: String.t(),
+          img_src_query: String.t() | nil,
+          width_query: String.t() | nil,
+          height_query: String.t() | nil,
+          package_name_query: String.t() | nil,
+          version_query: String.t() | nil,
+          licenses_query: String.t() | nil,
+          keywords_query: String.t() | nil,
+          maintainers_query: String.t() | nil,
+          repository_query: String.t() | nil,
           title_html_to_text: boolean(),
           content_html_to_text: boolean(),
           categories: list(String.t()),
@@ -85,11 +122,26 @@ defmodule Searex.Engines.Generic.JsonEngine do
     results_query: nil,
     url_query: nil,
     url_prefix: "",
+    url_template: nil,
     title_query: nil,
     content_query: nil,
+    author_query: nil,
+    published_date_query: nil,
+    published_date_format: nil,
+    metadata_template: nil,
     thumbnail_query: nil,
     thumbnail_prefix: "",
     suggestion_query: nil,
+    result_type: "search_result",
+    img_src_query: nil,
+    width_query: nil,
+    height_query: nil,
+    package_name_query: nil,
+    version_query: nil,
+    licenses_query: nil,
+    keywords_query: nil,
+    maintainers_query: nil,
+    repository_query: nil,
     title_html_to_text: false,
     content_html_to_text: false,
     categories: [],
@@ -222,20 +274,32 @@ defmodule Searex.Engines.Generic.JsonEngine do
   end
 
   defp extract_result(config, result) do
-    with url when not is_nil(url) <- extract_field(result, config.url_query),
-         title when not is_nil(title) <- extract_field(result, config.title_query) do
-      content = extract_field(result, config.content_query) || ""
-      thumbnail = extract_field(result, config.thumbnail_query)
+    fields = %{
+      url: extract_field(result, config.url_query),
+      title: extract_field(result, config.title_query) |> maybe_strip_html(config.title_html_to_text),
+      content: extract_field(result, config.content_query) |> maybe_strip_html(config.content_html_to_text),
+      author: extract_field(result, config.author_query),
+      published_date: extract_field(result, config.published_date_query),
+      thumbnail: extract_thumbnail(result, config),
+      img_src: extract_field(result, config[:img_src_query]),
+      width: extract_field(result, config[:width_query]),
+      height: extract_field(result, config[:height_query]),
+      package_name: extract_field(result, config[:package_name_query]),
+      version: extract_field(result, config[:version_query]),
+      licenses: extract_field(result, config[:licenses_query]),
+      keywords: extract_field(result, config[:keywords_query]),
+      maintainers: extract_field(result, config[:maintainers_query]),
+      repository: extract_field(result, config[:repository_query]),
+      raw: result
+    }
 
-      %SearchResult{
-        url: config.url_prefix <> to_string(url),
-        title: maybe_strip_html(to_string(title), config.title_html_to_text),
-        content: maybe_strip_html(to_string(content), config.content_html_to_text),
-        thumbnail: if(thumbnail, do: config.thumbnail_prefix <> to_string(thumbnail)),
-        engine: config[:name] || "json_engine"
-      }
-    else
-      _ -> nil
+    ResultBuilder.build(fields, config)
+  end
+
+  defp extract_thumbnail(result, config) do
+    case extract_field(result, config.thumbnail_query) do
+      nil -> nil
+      thumbnail -> config.thumbnail_prefix <> to_string(thumbnail)
     end
   end
 
@@ -316,8 +380,10 @@ defmodule Searex.Engines.Generic.JsonEngine do
 
   defp do_query(_path, _data), do: nil
 
+  defp maybe_strip_html(nil, _), do: nil
   defp maybe_strip_html(text, true), do: strip_html(text)
   defp maybe_strip_html(text, false), do: text
+  defp maybe_strip_html(text, _), do: text
 
   defp strip_html(html) when is_binary(html) do
     html

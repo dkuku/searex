@@ -5,39 +5,11 @@ defmodule Searex.Engines.MaterialIcons do
 
   See: https://fonts.google.com/icons
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Image
 
   @api_url "https://fonts.google.com/metadata/icons?key=material_symbols&incomplete=true"
-
-  @impl true
-  def tags, do: ~w[images icons design]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://fonts.google.com/icons",
-      wikidata_id: "Q107315222",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["images"],
-      results_per_page: 50,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

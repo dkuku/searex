@@ -5,39 +5,11 @@ defmodule Searex.Engines.Ipernity do
 
   See: https://www.ipernity.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Image
 
   @base_url "https://www.ipernity.com"
-
-  @impl true
-  def tags, do: ~w[images photos]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.ipernity.com",
-      wikidata_id: nil,
-      official_api_documentation: "https://www.ipernity.com/help/api",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["images"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

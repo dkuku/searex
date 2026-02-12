@@ -5,39 +5,11 @@ defmodule Searex.Engines.Npms do
 
   See: https://npms.io/
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://api.npms.io/v2/search"
-
-  @impl true
-  def tags, do: ~w[it packages javascript]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://npms.io/",
-      wikidata_id: "Q7067518",
-      official_api_documentation: "https://api-docs.npms.io/",
-      use_official_api: false,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["it", "packages"],
-      results_per_page: 25,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

@@ -5,39 +5,11 @@ defmodule Searex.Engines.Mojeek do
 
   See: https://www.mojeek.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://www.mojeek.com"
-
-  @impl true
-  def tags, do: ~w[general web]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.mojeek.com/",
-      wikidata_id: "Q60747299",
-      official_api_documentation: "https://www.mojeek.com/services/api.html",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: true,
-      categories: ["general"],
-      results_per_page: 10,
-      safesearch: true,
-      language_support: true,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

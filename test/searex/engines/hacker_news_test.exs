@@ -4,38 +4,6 @@ defmodule Searex.Engines.HackerNewsTest do
   alias Searex.Engines.HackerNews
   alias Searex.Results.SearchResult
 
-  describe "about/0" do
-    test "returns engine information" do
-      about = HackerNews.about()
-
-      assert about.website == "https://news.ycombinator.com/"
-      assert about.wikidata_id == "Q686797"
-      assert about.use_official_api == true
-      assert about.require_api_key == false
-      assert about.results == "JSON"
-    end
-  end
-
-  describe "config/0" do
-    test "returns engine configuration" do
-      config = HackerNews.config()
-
-      assert config.paging == true
-      assert config.time_range_support == true
-      assert config.categories == ["it"]
-      assert config.results_per_page == 30
-      assert config.safesearch == false
-      assert config.language_support == false
-      assert config.max_page == 50
-    end
-  end
-
-  describe "tags/0" do
-    test "returns correct tags" do
-      assert HackerNews.tags() == ~w[news hackernews programming]
-    end
-  end
-
   describe "request/2" do
     test "makes successful request to Hacker News API" do
       with_cassette "hacker_news_elixir" do

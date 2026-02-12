@@ -5,39 +5,11 @@ defmodule Searex.Engines.AppleMaps do
 
   See: https://www.apple.com/maps
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://api.apple-mapkit.com/v1/search"
-
-  @impl true
-  def tags, do: ~w[map location]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.apple.com/maps/",
-      wikidata_id: "Q276101",
-      official_api_documentation: nil,
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["map"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: true,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

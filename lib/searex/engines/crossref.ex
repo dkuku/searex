@@ -5,39 +5,11 @@ defmodule Searex.Engines.Crossref do
 
   See: https://www.crossref.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://api.crossref.org/works"
-
-  @impl true
-  def tags, do: ~w[science publications scholarly]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.crossref.org/",
-      wikidata_id: "Q5765494",
-      official_api_documentation: "https://api.crossref.org",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["science"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

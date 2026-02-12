@@ -5,39 +5,11 @@ defmodule Searex.Engines.Reddit do
 
   See: https://www.reddit.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://www.reddit.com"
-
-  @impl true
-  def tags, do: ~w[social news]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.reddit.com",
-      wikidata_id: "Q1136",
-      official_api_documentation: "https://www.reddit.com/dev/api",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: true,
-      categories: ["social media"],
-      results_per_page: 25,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

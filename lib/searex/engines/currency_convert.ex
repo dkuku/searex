@@ -5,39 +5,11 @@ defmodule Searex.Engines.CurrencyConvert do
 
   See: https://duckduckgo.com/api
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://duckduckgo.com/js/spice/currency/1"
-
-  @impl true
-  def tags, do: ~w[general currency]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://duckduckgo.com/",
-      wikidata_id: "Q12805",
-      official_api_documentation: "https://duckduckgo.com/api",
-      use_official_api: false,
-      require_api_key: false,
-      results: "JSONP"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: [],
-      results_per_page: 1,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(_query, params \\ %{}) do

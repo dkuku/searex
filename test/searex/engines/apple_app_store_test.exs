@@ -4,38 +4,6 @@ defmodule Searex.Engines.AppleAppStoreTest do
   alias Searex.Engines.AppleAppStore
   alias Searex.Results.SearchResult
 
-  describe "about/0" do
-    test "returns engine information" do
-      about = AppleAppStore.about()
-
-      assert about.website == "https://www.apple.com/app-store/"
-      assert about.wikidata_id == "Q368215"
-      assert about.use_official_api == true
-      assert about.require_api_key == false
-      assert about.results == "JSON"
-    end
-  end
-
-  describe "config/0" do
-    test "returns engine configuration" do
-      config = AppleAppStore.config()
-
-      assert config.paging == true
-      assert config.time_range_support == false
-      assert config.categories == ["files", "apps"]
-      assert config.results_per_page == 30
-      assert config.safesearch == true
-      assert config.language_support == false
-      assert config.max_page == 200
-    end
-  end
-
-  describe "tags/0" do
-    test "returns correct tags" do
-      assert AppleAppStore.tags() == ~w[apps apple ios itunes]
-    end
-  end
-
   describe "response/1" do
     test "parses iTunes API response correctly" do
       mock_response = %{

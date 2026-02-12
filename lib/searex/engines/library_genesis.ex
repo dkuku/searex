@@ -5,39 +5,11 @@ defmodule Searex.Engines.LibraryGenesis do
 
   See: https://libgen.is
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://libgen.is"
-
-  @impl true
-  def tags, do: ~w[books science academic]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://libgen.is/",
-      wikidata_id: "Q22017206",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["files"],
-      results_per_page: 25,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

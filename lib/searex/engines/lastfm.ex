@@ -5,39 +5,11 @@ defmodule Searex.Engines.Lastfm do
 
   See: https://www.last.fm
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://www.last.fm"
-
-  @impl true
-  def tags, do: ~w[music]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.last.fm/",
-      wikidata_id: "Q14005",
-      official_api_documentation: "https://www.last.fm/api",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["music"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

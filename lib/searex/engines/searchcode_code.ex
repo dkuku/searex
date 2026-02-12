@@ -5,40 +5,11 @@ defmodule Searex.Engines.SearchcodeCode do
 
   See: https://searchcode.com/
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://searchcode.com/api/codesearch_I/"
-
-  @impl true
-  def tags, do: ~w[it code programming]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://searchcode.com/",
-      wikidata_id: nil,
-      official_api_documentation: "https://searchcode.com/api/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      # API has broken pagination
-      paging: false,
-      time_range_support: false,
-      categories: ["it"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

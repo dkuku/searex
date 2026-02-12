@@ -3,37 +3,9 @@ defmodule Searex.Engines.Gogs do
   Gogs repository search engine implementation using Gogs API
   This searches repositories on try.gogs.io by default
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
-
-  @impl true
-  def tags, do: ~w[it repositories gogs]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://gogs.io",
-      wikidata_id: "Q18127056",
-      official_api_documentation: "https://github.com/gogs/docs-api",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["it", "repositories"],
-      results_per_page: 30,
-      safesearch: false,
-      language_support: false,
-      max_page: 50
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

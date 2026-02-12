@@ -8,39 +8,11 @@ defmodule Searex.Engines.Emojipedia do
 
   See: https://en.wikipedia.org/wiki/Emojipedia
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://emojipedia.org"
-
-  @impl true
-  def tags, do: ~w[emoji unicode]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://emojipedia.org",
-      wikidata_id: "Q22908129",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: [],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

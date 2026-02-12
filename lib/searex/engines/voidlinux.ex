@@ -5,39 +5,11 @@ defmodule Searex.Engines.Voidlinux do
 
   See: https://voidlinux.org/packages/
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://xq-api.voidlinux.org/v1/query"
-
-  @impl true
-  def tags, do: ~w[packages it linux]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://voidlinux.org/packages/",
-      wikidata_id: "Q19310966",
-      official_api_documentation: nil,
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["packages"],
-      results_per_page: 50,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

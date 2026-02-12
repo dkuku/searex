@@ -5,40 +5,12 @@ defmodule Searex.Engines.Artic do
 
   See: https://www.artic.edu
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Image
 
   @search_api "https://api.artic.edu/api/v1/artworks/search"
   @image_api "https://www.artic.edu/iiif/2/"
-
-  @impl true
-  def tags, do: ~w[images art museum]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.artic.edu",
-      wikidata_id: "Q239303",
-      official_api_documentation: "http://api.artic.edu/docs/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["images"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

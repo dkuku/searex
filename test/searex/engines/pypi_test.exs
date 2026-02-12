@@ -4,38 +4,6 @@ defmodule Searex.Engines.PyPITest do
   alias Searex.Engines.PyPI
   alias Searex.Results.SearchResult
 
-  describe "about/0" do
-    test "returns engine information" do
-      about = PyPI.about()
-
-      assert about.website == "https://pypi.org"
-      assert about.wikidata_id == "Q2984686"
-      assert about.use_official_api == false
-      assert about.require_api_key == false
-      assert about.results == "HTML"
-    end
-  end
-
-  describe "config/0" do
-    test "returns engine configuration" do
-      config = PyPI.config()
-
-      assert config.paging == true
-      assert config.time_range_support == false
-      assert config.categories == ["it", "packages"]
-      assert config.results_per_page == 25
-      assert config.safesearch == false
-      assert config.language_support == false
-      assert config.max_page == 10
-    end
-  end
-
-  describe "tags/0" do
-    test "returns correct tags" do
-      assert PyPI.tags() == ~w[packages python pypi]
-    end
-  end
-
   describe "request/2" do
     test "makes successful request to PyPI" do
       with_cassette "pypi_flask" do

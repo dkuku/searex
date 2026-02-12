@@ -5,39 +5,11 @@ defmodule Searex.Engines.Tmdb do
 
   See: https://www.themoviedb.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://api.themoviedb.org/3/search/multi"
-
-  @impl true
-  def tags, do: ~w[movies videos]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.themoviedb.org/",
-      wikidata_id: "Q20828898",
-      official_api_documentation: "https://developers.themoviedb.org/3",
-      use_official_api: true,
-      require_api_key: true,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["movies"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: true,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

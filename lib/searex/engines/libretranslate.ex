@@ -5,39 +5,11 @@ defmodule Searex.Engines.Libretranslate do
 
   See: https://libretranslate.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Translation
 
   @api_url "https://libretranslate.com/translate"
-
-  @impl true
-  def tags, do: ~w[general translate]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://libretranslate.com",
-      wikidata_id: nil,
-      official_api_documentation: "https://libretranslate.com/docs/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["general", "translate"],
-      results_per_page: 1,
-      safesearch: false,
-      language_support: true,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(_query, params \\ %{}) do

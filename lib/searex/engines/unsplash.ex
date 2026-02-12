@@ -5,40 +5,12 @@ defmodule Searex.Engines.Unsplash do
 
   See: https://unsplash.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Image
 
   @base_url "https://unsplash.com"
   @api_url "#{@base_url}/napi/search/photos"
-
-  @impl true
-  def tags, do: ~w[images photos photography]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://unsplash.com",
-      wikidata_id: "Q28233552",
-      official_api_documentation: "https://unsplash.com/developers",
-      use_official_api: false,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["images"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

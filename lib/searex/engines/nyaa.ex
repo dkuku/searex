@@ -5,39 +5,11 @@ defmodule Searex.Engines.Nyaa do
 
   See: https://nyaa.si
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://nyaa.si"
-
-  @impl true
-  def tags, do: ~w[files torrents anime]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://nyaa.si/",
-      wikidata_id: nil,
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["files"],
-      results_per_page: 75,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

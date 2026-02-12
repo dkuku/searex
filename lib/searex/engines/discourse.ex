@@ -5,37 +5,9 @@ defmodule Searex.Engines.Discourse do
 
   See: https://discourse.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
-
-  @impl true
-  def tags, do: ~w[social forums]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://discourse.org/",
-      wikidata_id: "Q15054354",
-      official_api_documentation: "https://docs.discourse.org/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: true,
-      categories: ["social media"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

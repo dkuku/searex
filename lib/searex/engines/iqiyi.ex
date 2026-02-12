@@ -5,39 +5,11 @@ defmodule Searex.Engines.Iqiyi do
 
   See: https://www.iqiyi.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://mesh.if.iqiyi.com/portal/lw/search/homePageV3"
-
-  @impl true
-  def tags, do: ~w[videos chinese]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.iqiyi.com/",
-      wikidata_id: "Q15913890",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: true,
-      categories: ["videos"],
-      results_per_page: 25,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

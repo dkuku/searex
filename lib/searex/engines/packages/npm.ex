@@ -1,37 +1,9 @@
 defmodule Searex.Engines.Packages.Npm do
   @moduledoc false
 
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Package
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.npmjs.com",
-      wikidata_id: "Q7067518",
-      official_api_documentation: "https://api-docs.npms.io/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["packages", "javascript"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 50
-    }
-  end
-
-  @impl true
-  def tags, do: ~w[it packages js npm]
   @uri "https://api.npms.io/v2/search"
   @per_page 20
   def query(query, params) do

@@ -5,39 +5,11 @@ defmodule Searex.Engines.Seznam do
 
   See: https://www.seznam.cz
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://search.seznam.cz"
-
-  @impl true
-  def tags, do: ~w[general web czech]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.seznam.cz/",
-      wikidata_id: "Q3490485",
-      official_api_documentation: "https://api.sklik.cz/",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["general"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

@@ -5,39 +5,11 @@ defmodule Searex.Engines.Repology do
 
   See: https://repology.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Package
 
   @base_url "https://repology.org"
-
-  @impl true
-  def tags, do: ~w[it packages]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://repology.org",
-      wikidata_id: "Q107409859",
-      official_api_documentation: "https://repology.org/api/v1",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["packages", "it"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

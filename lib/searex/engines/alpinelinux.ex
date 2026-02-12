@@ -5,39 +5,11 @@ defmodule Searex.Engines.Alpinelinux do
 
   See: https://pkgs.alpinelinux.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://pkgs.alpinelinux.org/packages"
-
-  @impl true
-  def tags, do: ~w[packages linux alpine]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://alpinelinux.org/",
-      wikidata_id: "Q4033826",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["packages", "it"],
-      results_per_page: 50,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

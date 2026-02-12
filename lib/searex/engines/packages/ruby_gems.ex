@@ -1,37 +1,9 @@
 defmodule Searex.Engines.Packages.RubyGems do
   @moduledoc false
 
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Package
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://rubygems.org",
-      wikidata_id: "Q1137564",
-      official_api_documentation: "https://guides.rubygems.org/rubygems-org-api/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["packages", "ruby"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 50
-    }
-  end
-
-  @impl true
-  def tags, do: ~w[it packages ruby gems]
   # @page_size 30
   @uri "https://rubygems.org/api/v1/search.json"
   def query(query, params) do

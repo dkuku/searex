@@ -5,39 +5,11 @@ defmodule Searex.Engines.Genius do
 
   See: https://genius.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://genius.com/api"
-
-  @impl true
-  def tags, do: ~w[music lyrics]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://genius.com",
-      wikidata_id: "Q3419343",
-      official_api_documentation: "https://docs.genius.com/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["music"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

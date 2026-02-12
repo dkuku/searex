@@ -10,7 +10,7 @@ defmodule Searex.RegistryTest do
   end
 
   describe "init/0" do
-    test "loads dynamic engines" do
+    test "loads engines" do
       {:ok, count} = Registry.init()
       assert count > 0
     end
@@ -18,7 +18,7 @@ defmodule Searex.RegistryTest do
 
   describe "engines/1" do
     test "returns all engines as EngineRef structs" do
-      engines = Registry.engines()
+      engines = Registry.engines(enabled_only: false)
       assert is_list(engines)
       assert length(engines) > 100
 
@@ -50,17 +50,9 @@ defmodule Searex.RegistryTest do
       end)
     end
 
-    test "filters by source" do
-      static = Registry.engines(source: :static)
-      dynamic = Registry.engines(source: :dynamic)
-      all = Registry.engines(source: :all)
-
-      assert length(static) > 0
-      assert length(dynamic) > 0
-      assert length(all) == length(static) + length(dynamic)
-
-      Enum.each(static, fn e -> assert e.source == :static end)
-      Enum.each(dynamic, fn e -> assert e.source == :dynamic end)
+    test "source filter returns engines" do
+      all = Registry.engines(source: :all, enabled_only: false)
+      assert length(all) > 0
     end
 
     test "filters disabled engines by default" do
@@ -76,14 +68,12 @@ defmodule Searex.RegistryTest do
       {:ok, engine} = Registry.get("git_hub")
       assert %EngineRef{} = engine
       assert engine.name == "git_hub"
-      assert engine.source == :static
     end
 
-    test "returns dynamic engine by name" do
+    test "returns generic engine by name" do
       {:ok, engine} = Registry.get("fdroid")
       assert %EngineRef{} = engine
       assert engine.name == "fdroid"
-      assert engine.source == :dynamic
     end
 
     test "returns error for unknown engine" do
@@ -116,16 +106,6 @@ defmodule Searex.RegistryTest do
         assert is_binary(name)
       end)
     end
-
-    test "filters by source" do
-      static_names = Registry.engine_names(source: :static)
-      dynamic_names = Registry.engine_names(source: :dynamic)
-      all_names = Registry.engine_names(source: :all)
-
-      assert length(static_names) > 0
-      assert length(dynamic_names) > 0
-      assert length(all_names) == length(static_names) + length(dynamic_names)
-    end
   end
 
   describe "categories/0" do
@@ -151,7 +131,6 @@ defmodule Searex.RegistryTest do
       info = Registry.info("git_hub")
       assert is_map(info)
       assert info.name == "git_hub"
-      assert info.source == :static
       assert is_list(info.categories)
       assert is_list(info.tags)
       assert is_map(info.about) or is_struct(info.about)
@@ -171,7 +150,7 @@ defmodule Searex.RegistryTest do
 
   # Legacy API tests for backwards compatibility
   describe "legacy API" do
-    test "all/0 returns static engine modules" do
+    test "all/0 returns engine modules" do
       engines = Registry.all()
       assert is_list(engines)
       assert length(engines) > 100
@@ -182,9 +161,8 @@ defmodule Searex.RegistryTest do
     end
 
     test "all/1 with include_dynamic: true returns all modules" do
-      static = Registry.all()
       all = Registry.all(include_dynamic: true)
-      assert length(all) > length(static)
+      assert length(all) > 100
     end
 
     test "by_category/1 returns modules" do

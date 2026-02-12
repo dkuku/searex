@@ -1,37 +1,9 @@
 defmodule Searex.Engines.Packages.Crates do
   @moduledoc false
 
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Package
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://crates.io",
-      wikidata_id: "Q21996330",
-      official_api_documentation: "https://crates.io/api-docs",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["packages", "rust"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 50
-    }
-  end
-
-  @impl true
-  def tags, do: ~w[it packages rust crates]
   @uri "https://crates.io/api/v1/crates"
   @per_page 10
   def query(query, params) do

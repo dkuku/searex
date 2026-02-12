@@ -5,37 +5,9 @@ defmodule Searex.Engines.Twitter do
 
   See: https://twitter.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   @base_url "https://twitter.com"
-
-  @impl true
-  def tags, do: ~w[social news]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://twitter.com/",
-      wikidata_id: "Q918",
-      official_api_documentation: "https://developer.twitter.com/en/docs",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["social media"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: true,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

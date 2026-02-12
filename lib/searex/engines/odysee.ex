@@ -5,39 +5,11 @@ defmodule Searex.Engines.Odysee do
 
   See: https://odysee.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://lighthouse.odysee.tv/search"
-
-  @impl true
-  def tags, do: ~w[videos]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://odysee.com/",
-      wikidata_id: "Q102046570",
-      official_api_documentation: "https://lbry.tech/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["videos"],
-      results_per_page: 20,
-      safesearch: true,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

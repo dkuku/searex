@@ -5,39 +5,11 @@ defmodule Searex.Engines.Mymemory do
 
   See: https://mymemory.translated.net
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://api.mymemory.translated.net/get"
-
-  @impl true
-  def tags, do: ~w[translation]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://mymemory.translated.net/",
-      wikidata_id: nil,
-      official_api_documentation: "https://mymemory.translated.net/doc/spec.php",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["translation"],
-      results_per_page: 1,
-      safesearch: false,
-      language_support: true,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

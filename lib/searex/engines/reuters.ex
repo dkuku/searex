@@ -5,39 +5,11 @@ defmodule Searex.Engines.Reuters do
 
   See: https://www.reuters.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://www.reuters.com"
-
-  @impl true
-  def tags, do: ~w[news]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.reuters.com",
-      wikidata_id: "Q130879",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: true,
-      categories: ["news"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

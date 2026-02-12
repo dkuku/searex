@@ -5,39 +5,11 @@ defmodule Searex.Engines.Pinterest do
 
   See: https://www.pinterest.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Image
 
   @base_url "https://www.pinterest.com"
-
-  @impl true
-  def tags, do: ~w[images]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.pinterest.com/",
-      wikidata_id: "Q255381",
-      official_api_documentation: "https://developers.pinterest.com/docs/api/v5/",
-      use_official_api: false,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["images"],
-      results_per_page: 25,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

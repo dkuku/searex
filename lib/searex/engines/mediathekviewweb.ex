@@ -5,39 +5,11 @@ defmodule Searex.Engines.Mediathekviewweb do
 
   See: https://mediathekviewweb.de
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://mediathekviewweb.de/api/query"
-
-  @impl true
-  def tags, do: ~w[videos german tv]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://mediathekviewweb.de/",
-      wikidata_id: "Q27877380",
-      official_api_documentation: "https://gist.github.com/bagbag/a2888478d27de0e989cf777f81fb33de",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["videos"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

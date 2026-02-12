@@ -5,39 +5,11 @@ defmodule Searex.Engines.Vimeo do
 
   See: https://vimeo.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://vimeo.com"
-
-  @impl true
-  def tags, do: ~w[videos]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://vimeo.com/",
-      wikidata_id: "Q156376",
-      official_api_documentation: "http://developer.vimeo.com/api",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["videos"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

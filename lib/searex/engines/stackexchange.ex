@@ -5,39 +5,11 @@ defmodule Searex.Engines.StackExchange do
 
   See: https://stackexchange.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://api.stackexchange.com/2.3"
-
-  @impl true
-  def tags, do: ~w[it qa stackoverflow]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://stackexchange.com",
-      wikidata_id: "Q3495447",
-      official_api_documentation: "https://api.stackexchange.com/docs",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["it"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

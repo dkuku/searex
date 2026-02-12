@@ -5,37 +5,9 @@ defmodule Searex.Engines.Wikibooks do
 
   See: https://www.wikibooks.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
-
-  @impl true
-  def tags, do: ~w[books education wiki]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.wikibooks.org/",
-      wikidata_id: "Q367",
-      official_api_documentation: "https://www.mediawiki.org/wiki/API:Main_page",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["general"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: true,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

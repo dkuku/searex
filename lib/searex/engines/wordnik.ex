@@ -5,39 +5,11 @@ defmodule Searex.Engines.Wordnik do
 
   See: https://www.wordnik.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://www.wordnik.com"
-
-  @impl true
-  def tags, do: ~w[dictionaries define]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.wordnik.com",
-      wikidata_id: "Q8034401",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["dictionaries", "define"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

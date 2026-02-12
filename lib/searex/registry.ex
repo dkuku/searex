@@ -2,13 +2,19 @@ defmodule Searex.Registry do
   @moduledoc """
   Unified engine registry for discovery and filtering.
 
-  Provides a single interface for all search engines, whether they are:
-  - **Static engines**: Elixir modules in `lib/searex/engines/`
-  - **Dynamic engines**: Loaded from `priv/settings.yml` at runtime
+  Provides a single interface for all search engines. In the YAML-first architecture,
+  ALL engines are defined in `priv/engines.yml` and loaded at runtime.
+
+  ## Engine Types
+
+  - **Generic engines** (`json_engine`, `html_engine`, `xml_engine`): Fully YAML-configured,
+    no Elixir module needed
+  - **Custom engines** (`custom`): Reference slim Elixir modules that only implement
+    `request/2` and `response/1`, with metadata from YAML
 
   ## Initialization
 
-  Call `init/0` at application startup to load dynamic engines:
+  Call `init/0` at application startup to load all engines:
 
       Searex.Registry.init()
 
@@ -50,204 +56,33 @@ defmodule Searex.Registry do
   alias Searex.EngineRef
   alias Searex.Engines.Generic.EngineLoader
 
-  @static_engines [
-    Searex.Engines.Acfun,
-    Searex.Engines.AdobeStock,
-    Searex.Engines.Ads,
-    Searex.Engines.Ahmia,
-    Searex.Engines.Alpinelinux,
-    Searex.Engines.AnnasArchive,
-    Searex.Engines.Ansa,
-    Searex.Engines.ApkMirror,
-    Searex.Engines.AppleAppStore,
-    Searex.Engines.AppleMaps,
-    Searex.Engines.Archlinux,
-    Searex.Engines.Arxiv,
-    Searex.Engines.Artic,
-    Searex.Engines.Ask,
-    Searex.Engines.Baidu,
-    Searex.Engines.Bandcamp,
-    Searex.Engines.Bilibili,
-    Searex.Engines.Bing,
-    Searex.Engines.Brave,
-    Searex.Engines.Bitbucket,
-    Searex.Engines.Bitchute,
-    Searex.Engines.Bpb,
-    Searex.Engines.Bt4g,
-    Searex.Engines.CccMedia,
-    Searex.Engines.Chefkoch,
-    Searex.Engines.Codeberg,
-    Searex.Engines.Core,
-    Searex.Engines.Cppreference,
-    Searex.Engines.Crossref,
-    Searex.Engines.CurrencyConvert,
-    Searex.Engines.Dailymotion,
-    Searex.Engines.Deezer,
-    Searex.Engines.DeepL,
-    Searex.Engines.Destatis,
-    Searex.Engines.Deviantart,
-    Searex.Engines.Dictzone,
-    Searex.Engines.Digbt,
-    Searex.Engines.Discourse,
-    Searex.Engines.DockerHub,
-    Searex.Engines.Dokuwiki,
-    Searex.Engines.Duden,
-    Searex.Engines.DuckDuckGo,
-    Searex.Engines.Emojipedia,
-    Searex.Engines.Etools,
-    Searex.Engines.FDroid,
-    Searex.Engines.FindThatMeme,
-    Searex.Engines.Flickr,
-    Searex.Engines.FlickrNoapi,
-    Searex.Engines.Forgejo,
-    Searex.Engines.Freesound,
-    Searex.Engines.Frinkiac,
-    Searex.Engines.Fyyd,
-    Searex.Engines.Geizhals,
-    Searex.Engines.Genius,
-    Searex.Engines.Google,
-    Searex.Engines.GooglePlay,
-    Searex.Engines.GoogleScholar,
-    Searex.Engines.Gitbook,
-    Searex.Engines.Gitea,
-    Searex.Engines.GitHub,
-    Searex.Engines.GitHubCode,
-    Searex.Engines.GitLab,
-    Searex.Engines.Gogs,
-    Searex.Engines.Goodreads,
-    Searex.Engines.HackerNews,
-    Searex.Engines.Huggingface,
-    Searex.Engines.Jisho,
-    Searex.Engines.Imdb,
-    Searex.Engines.IlPost,
-    Searex.Engines.Imgur,
-    Searex.Engines.Ina,
-    Searex.Engines.InternetArchive,
-    Searex.Engines.Invidious,
-    Searex.Engines.Ipernity,
-    Searex.Engines.Iqiyi,
-    Searex.Engines.LibRs,
-    Searex.Engines.LibraryGenesis,
-    Searex.Engines.Lastfm,
-    Searex.Engines.Lemmy,
-    Searex.Engines.Kickass,
-    Searex.Engines.Libretranslate,
-    Searex.Engines.Lingva,
-    Searex.Engines.Livespace,
-    Searex.Engines.Loc,
-    Searex.Engines.Marginalia,
-    Searex.Engines.Mastodon,
-    Searex.Engines.MaterialIcons,
-    Searex.Engines.Mediathekviewweb,
-    Searex.Engines.Mdn,
-    Searex.Engines.Metacpan,
-    Searex.Engines.MicrosoftLearn,
-    Searex.Engines.Mojeek,
-    Searex.Engines.Mixcloud,
-    Searex.Engines.Moviepilot,
-    Searex.Engines.MullvadLeta,
-    Searex.Engines.Mwmbl,
-    Searex.Engines.Mymemory,
-    Searex.Engines.Naver,
-    Searex.Engines.Npms,
-    Searex.Engines.Ninegag,
-    Searex.Engines.Nyaa,
-    Searex.Engines.Odysee,
-    Searex.Engines.Onesearch,
-    Searex.Engines.Ollama,
-    Searex.Engines.Openclipart,
-    Searex.Engines.Openaire,
-    Searex.Engines.Openlibrary,
-    Searex.Engines.Openrepos,
-    Searex.Engines.Opensemantic,
-    Searex.Engines.Openstreetmap,
-    Searex.Engines.Openverse,
-    Searex.Engines.Packages.Crates,
-    Searex.Engines.Packages.Hex,
-    Searex.Engines.Packages.Npm,
-    Searex.Engines.Packages.RubyGems,
-    Searex.Engines.Peertube,
-    Searex.Engines.Photon,
-    Searex.Engines.Pinterest,
-    Searex.Engines.Piped,
-    Searex.Engines.Piratebay,
-    Searex.Engines.Pixabay,
-    Searex.Engines.Podcastindex,
-    Searex.Engines.Presearch,
-    Searex.Engines.Pubmed,
-    Searex.Engines.PyPI,
-    Searex.Engines.Qwant,
-    Searex.Engines.RadioBrowser,
-    Searex.Engines.Recoll,
-    Searex.Engines.Reddit,
-    Searex.Engines.Repology,
-    Searex.Engines.Reuters,
-    Searex.Engines.Rottentomatoes,
-    Searex.Engines.Rumble,
-    Searex.Engines.SearchcodeCode,
-    Searex.Engines.SearxEngine,
-    Searex.Engines.SearxngJson,
-    Searex.Engines.Selfhst,
-    Searex.Engines.SemanticScholar,
-    Searex.Engines.Sepiasearch,
-    Searex.Engines.Seznam,
-    Searex.Engines.Solidtorrents,
-    Searex.Engines.Sourcehut,
-    Searex.Engines.Soundcloud,
-    Searex.Engines.Springer,
-    Searex.Engines.Spotify,
-    Searex.Engines.Startpage,
-    Searex.Engines.StackExchange,
-    Searex.Engines.Steam,
-    Searex.Engines.Stract,
-    Searex.Engines.Svgrepo,
-    Searex.Engines.Tagesschau,
-    Searex.Engines.Tineye,
-    Searex.Engines.Tmdb,
-    Searex.Engines.Tootfinder,
-    Searex.Engines.Torznab,
-    Searex.Engines.Twitter,
-    Searex.Engines.Unsplash,
-    Searex.Engines.Vimeo,
-    Searex.Engines.Voidlinux,
-    Searex.Engines.Wallhaven,
-    Searex.Engines.Wikibooks,
-    Searex.Engines.Wikicommons,
-    Searex.Engines.Wikidata,
-    Searex.Engines.Wikispecies,
-    Searex.Engines.Wikipedia,
-    Searex.Engines.Wolframalpha,
-    Searex.Engines.Wordnik,
-    Searex.Engines.X337,
-    Searex.Engines.XpathEngine,
-    Searex.Engines.Yacy,
-    Searex.Engines.Yggtorrent,
-    Searex.Engines.Yahoo,
-    Searex.Engines.Yandex,
-    Searex.Engines.YandexMusic,
-    Searex.Engines.Yep,
-    Searex.Engines.Youtube,
-    Searex.Engines.Zlibrary
-  ]
-
   @doc """
-  Initializes the registry by loading dynamic engines from settings.yml.
+  Initializes the registry by loading all engines from engines.yml.
 
   Call this at application startup:
 
       Searex.Registry.init()
 
-  Returns `{:ok, count}` where count is the number of dynamic engines loaded.
+  Returns `{:ok, count}` where count is the total number of engines loaded.
   """
   @spec init() :: {:ok, non_neg_integer()}
   def init do
     # Load disabled engines config
     DisabledEngines.load()
 
-    # Load dynamic engines from settings.yml
-    dynamic_refs = load_dynamic_engine_refs()
-    :persistent_term.put(:searex_dynamic_engine_refs, dynamic_refs)
-    {:ok, length(dynamic_refs)}
+    # Try loading from engines.yml first (YAML-first approach)
+    yaml_refs = EngineLoader.load_engine_refs()
+
+    if yaml_refs != [] do
+      # YAML-first: all engines come from engines.yml
+      :persistent_term.put(:searex_engine_refs, yaml_refs)
+      {:ok, length(yaml_refs)}
+    else
+      # Fallback: load dynamic engines from settings.yml (legacy)
+      dynamic_refs = load_dynamic_engine_refs()
+      :persistent_term.put(:searex_dynamic_engine_refs, dynamic_refs)
+      {:ok, length(dynamic_refs)}
+    end
   end
 
   @doc """
@@ -370,6 +205,7 @@ defmodule Searex.Registry do
       name: ref.name,
       module: ref.module,
       source: ref.source,
+      engine_type: ref.engine_type,
       categories: ref.categories,
       tags: ref.tags,
       shortcut: ref.shortcut,
@@ -383,59 +219,50 @@ defmodule Searex.Registry do
   # Legacy API for backwards compatibility
   @doc false
   def all(opts \\ [])
-  def all([]), do: @static_engines
-  def all(include_dynamic: false), do: @static_engines
-  def all(include_dynamic: true), do: @static_engines ++ dynamic_engine_modules()
+  def all([]), do: all_modules()
+  def all(include_dynamic: false), do: all_modules()
+  def all(include_dynamic: true), do: all_modules()
 
   @doc false
-  def static_engines, do: @static_engines
+  def static_engines, do: all_modules()
 
   @doc false
-  def by_category(category, opts \\ []) do
-    include_dynamic = Keyword.get(opts, :include_dynamic, false)
-
-    [categories: [category], source: if(include_dynamic, do: :all, else: :static)]
+  def by_category(category, _opts \\ []) do
+    [categories: [category]]
     |> engines()
     |> Enum.map(& &1.module)
   end
 
   @doc false
-  def by_tag(tag, opts \\ []) do
-    include_dynamic = Keyword.get(opts, :include_dynamic, false)
-
-    [tags: [tag], source: if(include_dynamic, do: :all, else: :static)]
+  def by_tag(tag, _opts \\ []) do
+    [tags: [tag]]
     |> engines()
     |> Enum.map(& &1.module)
   end
 
   @doc false
-  def by_tags(tags, opts \\ []) when is_list(tags) do
-    include_dynamic = Keyword.get(opts, :include_dynamic, false)
-
-    [tags: tags, source: if(include_dynamic, do: :all, else: :static)]
+  def by_tags(tags, _opts \\ []) when is_list(tags) do
+    [tags: tags]
     |> engines()
     |> Enum.map(& &1.module)
   end
 
   # Private helpers
 
-  defp all_refs(:static), do: static_engine_refs()
-  defp all_refs(:dynamic), do: dynamic_engine_refs()
-  defp all_refs(:all), do: static_engine_refs() ++ dynamic_engine_refs()
+  defp all_modules do
+    all_refs(:all) |> Enum.map(& &1.module)
+  end
 
-  defp static_engine_refs do
-    Enum.map(@static_engines, &EngineRef.from_module/1)
+  defp all_refs(:all), do: yaml_engine_refs() ++ dynamic_engine_refs()
+  defp all_refs(:static), do: yaml_engine_refs()
+  defp all_refs(:dynamic), do: yaml_engine_refs() ++ dynamic_engine_refs()
+
+  defp yaml_engine_refs do
+    :persistent_term.get(:searex_engine_refs, [])
   end
 
   defp dynamic_engine_refs do
-    case :persistent_term.get(:searex_dynamic_engine_refs, nil) do
-      nil -> []
-      refs -> refs
-    end
-  end
-
-  defp dynamic_engine_modules do
-    Enum.map(dynamic_engine_refs(), & &1.module)
+    :persistent_term.get(:searex_dynamic_engine_refs, [])
   end
 
   defp load_dynamic_engine_refs do

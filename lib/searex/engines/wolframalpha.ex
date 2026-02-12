@@ -5,39 +5,11 @@ defmodule Searex.Engines.Wolframalpha do
 
   See: https://www.wolframalpha.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://www.wolframalpha.com"
-
-  @impl true
-  def tags, do: ~w[science math knowledge]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.wolframalpha.com/",
-      wikidata_id: "Q207006",
-      official_api_documentation: "https://products.wolframalpha.com/api/",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["science"],
-      results_per_page: 1,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

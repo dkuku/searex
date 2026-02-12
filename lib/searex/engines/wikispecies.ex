@@ -5,39 +5,11 @@ defmodule Searex.Engines.Wikispecies do
 
   See: https://species.wikimedia.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://species.wikimedia.org/w/api.php"
-
-  @impl true
-  def tags, do: ~w[science biology wiki]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://species.wikimedia.org/",
-      wikidata_id: "Q13679",
-      official_api_documentation: "https://www.mediawiki.org/wiki/API:Main_page",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["science"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

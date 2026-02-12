@@ -7,7 +7,7 @@ defmodule Searex.Engines.SearxEngine do
 
   See: https://docs.searxng.org/dev/search_api.html
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
@@ -17,34 +17,6 @@ defmodule Searex.Engines.SearxEngine do
     "https://searx.org",
     "https://searx.funami.tech"
   ]
-
-  @impl true
-  def tags, do: ~w[general web meta]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://github.com/searxng/searxng",
-      wikidata_id: "Q17639196",
-      official_api_documentation: "https://docs.searxng.org/dev/search_api.html",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: true,
-      categories: ["general", "web"],
-      results_per_page: 10,
-      safesearch: true,
-      language_support: true,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

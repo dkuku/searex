@@ -5,39 +5,11 @@ defmodule Searex.Engines.Huggingface do
 
   See: https://huggingface.co
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://huggingface.co"
-
-  @impl true
-  def tags, do: ~w[it ai ml models]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://huggingface.co/",
-      wikidata_id: "Q108943604",
-      official_api_documentation: "https://huggingface.co/docs/hub/en/api",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["it"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

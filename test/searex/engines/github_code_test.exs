@@ -6,36 +6,6 @@ defmodule Searex.Engines.GitHubCodeTest do
 
   @moduletag :integration
 
-  describe "about/0" do
-    test "returns engine information" do
-      about = GitHubCode.about()
-
-      assert about.website == "https://github.com"
-      assert about.wikidata_id == "Q364"
-      assert about.use_official_api == true
-      assert about.require_api_key == false
-      assert about.results == "JSON"
-    end
-  end
-
-  describe "config/0" do
-    test "returns engine configuration" do
-      config = GitHubCode.config()
-
-      assert config.paging == true
-      assert config.categories == ["it", "code"]
-      assert config.results_per_page == 30
-      assert config.language_support == true
-      assert config.max_page == 34
-    end
-  end
-
-  describe "tags/0" do
-    test "returns correct tags" do
-      assert GitHubCode.tags() == ~w[it code github]
-    end
-  end
-
   describe "response/1" do
     test "parses GitHub Code Search API response correctly" do
       mock_response = %{

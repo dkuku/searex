@@ -5,39 +5,11 @@ defmodule Searex.Engines.Sourcehut do
 
   See: https://sr.ht
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://sr.ht"
-
-  @impl true
-  def tags, do: ~w[it code git]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://sr.ht/",
-      wikidata_id: "Q65399854",
-      official_api_documentation: "https://man.sr.ht/",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["it"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

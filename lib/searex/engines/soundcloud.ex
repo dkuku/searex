@@ -5,39 +5,11 @@ defmodule Searex.Engines.Soundcloud do
 
   See: https://soundcloud.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://soundcloud.com"
-
-  @impl true
-  def tags, do: ~w[music audio]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://soundcloud.com",
-      wikidata_id: "Q568769",
-      official_api_documentation: "https://developers.soundcloud.com/docs/api/guide",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["music"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

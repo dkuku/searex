@@ -2,38 +2,10 @@ defmodule Searex.Engines.GitLab do
   @moduledoc """
   GitLab project search engine implementation using GitLab Search API
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
-
-  @impl true
-  def tags, do: ~w[it repositories gitlab]
   @url "https://gitlab.com/api/v4/projects"
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://gitlab.com",
-      wikidata_id: "Q16639197",
-      official_api_documentation: "https://docs.gitlab.com/ee/api/search.html",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["it", "repositories"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 50
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

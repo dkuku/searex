@@ -5,39 +5,11 @@ defmodule Searex.Engines.FDroid do
 
   See: https://f-droid.org/
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://search.f-droid.org/"
-
-  @impl true
-  def tags, do: ~w[files apps android foss]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://f-droid.org/",
-      wikidata_id: "Q1386210",
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["files", "apps"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

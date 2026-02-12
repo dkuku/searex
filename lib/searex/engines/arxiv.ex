@@ -1,43 +1,14 @@
 defmodule Searex.Engines.Arxiv do
   @moduledoc """
-  arXiv search engine.
-  Searches for scientific preprints on arXiv.
-
-  See: https://arxiv.org
+  arXiv search engine - scientific preprints.
+  Uses xmerl for XML parsing with custom author extraction.
+  Metadata (tags, about, config) comes from priv/engines.yml.
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://export.arxiv.org/api/query"
-
-  @impl true
-  def tags, do: ~w[science publications scholarly]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://arxiv.org",
-      wikidata_id: "Q118398",
-      official_api_documentation: "https://arxiv.org/help/api",
-      use_official_api: true,
-      require_api_key: false,
-      results: "XML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["science"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

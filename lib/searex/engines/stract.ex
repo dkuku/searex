@@ -5,39 +5,11 @@ defmodule Searex.Engines.Stract do
 
   See: https://stract.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://stract.com/beta/api/search"
-
-  @impl true
-  def tags, do: ~w[general web privacy]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://stract.com/",
-      wikidata_id: nil,
-      official_api_documentation: "https://stract.com/beta/api/docs/#/search/api",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["general"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: true,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

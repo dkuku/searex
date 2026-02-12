@@ -2,42 +2,11 @@ defmodule Searex.Engines.AppleAppStore do
   @moduledoc """
   Apple App Store search engine using iTunes Search API.
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @url "https://itunes.apple.com/search"
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.apple.com/app-store/",
-      wikidata_id: "Q368215",
-      official_api_documentation:
-        "https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON",
-      status: :broken,
-      skip_reason: "API returns empty results for test queries"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["files", "apps"],
-      results_per_page: 30,
-      safesearch: true,
-      language_support: false,
-      max_page: 200
-    }
-  end
-
-  @impl true
-  def tags, do: ~w[apps apple ios itunes]
 
   @impl true
   def request(query, params \\ %{}) do

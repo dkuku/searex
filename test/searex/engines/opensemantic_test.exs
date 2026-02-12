@@ -3,39 +3,6 @@ defmodule Searex.Engines.OpensemanticTest do
 
   alias Searex.Engines.Opensemantic
 
-  describe "tags/0" do
-    test "returns expected tags" do
-      assert Opensemantic.tags() == ~w[files documents search]
-    end
-  end
-
-  describe "about/0" do
-    test "returns correct about information" do
-      about = Opensemantic.about()
-
-      assert about.website == "https://www.opensemanticsearch.org/"
-      assert about.wikidata_id == nil
-      assert about.official_api_documentation == "https://www.opensemanticsearch.org/dev"
-      assert about.use_official_api == true
-      assert about.require_api_key == false
-      assert about.results == "JSON"
-    end
-  end
-
-  describe "config/0" do
-    test "returns correct configuration" do
-      config = Opensemantic.config()
-
-      assert config.paging == true
-      assert config.time_range_support == false
-      assert config.categories == ["files"]
-      assert config.results_per_page == 10
-      assert config.safesearch == false
-      assert config.language_support == false
-      assert config.max_page == 10
-    end
-  end
-
   describe "request/2" do
     import ExUnit.CaptureLog
 

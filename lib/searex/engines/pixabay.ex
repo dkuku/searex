@@ -5,39 +5,11 @@ defmodule Searex.Engines.Pixabay do
 
   See: https://pixabay.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Image
 
   @base_url "https://pixabay.com"
-
-  @impl true
-  def tags, do: ~w[images photos]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://pixabay.com/",
-      wikidata_id: "Q6584709",
-      official_api_documentation: "https://pixabay.com/api/docs/",
-      use_official_api: true,
-      require_api_key: true,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["images"],
-      results_per_page: 20,
-      safesearch: true,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

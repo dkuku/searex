@@ -5,39 +5,11 @@ defmodule Searex.Engines.InternetArchive do
 
   See: https://archive.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://archive.org/advancedsearch.php"
-
-  @impl true
-  def tags, do: ~w[archive web history]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://archive.org/",
-      wikidata_id: "Q461",
-      official_api_documentation: "https://archive.org/developers/",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["general"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

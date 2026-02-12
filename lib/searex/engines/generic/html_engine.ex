@@ -22,10 +22,29 @@ defmodule Searex.Engines.Generic.HtmlEngine do
   ### CSS Selectors
   - `results_selector` - CSS selector for result containers
   - `url_selector` - CSS selector for result URL (use @attr suffix for attributes)
+  - `url_template` - URL template with `{field}` placeholders
   - `title_selector` - CSS selector for result title
   - `content_selector` - CSS selector for result content/description
+  - `author_selector` - CSS selector for result author
+  - `published_date_selector` - CSS selector for published date
+  - `published_date_format` - Date format: "iso8601" (default), "unix_timestamp", "rfc2822"
+  - `metadata_template` - Template string with `{field}` placeholders for metadata
   - `thumbnail_selector` - CSS selector for thumbnail URL
   - `suggestion_selector` - CSS selector for search suggestions
+
+  ### Result Type
+  - `result_type` - Controls which struct is built: "search_result" (default), "image", "package"
+
+  ### Image-specific selectors (when result_type: image)
+  - `img_src_selector` - CSS selector for full image URL
+  - `width_selector` - CSS selector for image width
+  - `height_selector` - CSS selector for image height
+
+  ### Package-specific selectors (when result_type: package)
+  - `package_name_selector` - CSS selector for package name
+  - `version_selector` - CSS selector for package version
+  - `licenses_selector` - CSS selector for licenses
+  - `keywords_selector` - CSS selector for keywords
 
   ### Attribute Extraction
   Use `@attr` suffix to extract attributes instead of text:
@@ -46,6 +65,7 @@ defmodule Searex.Engines.Generic.HtmlEngine do
         categories: [files, apps]
   """
 
+  alias Searex.Engines.Generic.ResultBuilder
   alias Searex.Results.SearchResult
 
   @type config :: %{
@@ -60,10 +80,23 @@ defmodule Searex.Engines.Generic.HtmlEngine do
           first_page_num: integer(),
           results_selector: String.t() | nil,
           url_selector: String.t() | nil,
+          url_template: String.t() | nil,
           title_selector: String.t() | nil,
           content_selector: String.t() | nil,
+          author_selector: String.t() | nil,
+          published_date_selector: String.t() | nil,
+          published_date_format: String.t() | nil,
+          metadata_template: String.t() | nil,
           thumbnail_selector: String.t() | nil,
           suggestion_selector: String.t() | nil,
+          result_type: String.t(),
+          img_src_selector: String.t() | nil,
+          width_selector: String.t() | nil,
+          height_selector: String.t() | nil,
+          package_name_selector: String.t() | nil,
+          version_selector: String.t() | nil,
+          licenses_selector: String.t() | nil,
+          keywords_selector: String.t() | nil,
           categories: list(String.t()),
           shortcut: String.t() | nil,
           timeout: float(),
@@ -80,10 +113,23 @@ defmodule Searex.Engines.Generic.HtmlEngine do
     first_page_num: 1,
     results_selector: nil,
     url_selector: nil,
+    url_template: nil,
     title_selector: nil,
     content_selector: nil,
+    author_selector: nil,
+    published_date_selector: nil,
+    published_date_format: nil,
+    metadata_template: nil,
     thumbnail_selector: nil,
     suggestion_selector: nil,
+    result_type: "search_result",
+    img_src_selector: nil,
+    width_selector: nil,
+    height_selector: nil,
+    package_name_selector: nil,
+    version_selector: nil,
+    licenses_selector: nil,
+    keywords_selector: nil,
     categories: [],
     shortcut: nil,
     timeout: 3.0,
@@ -143,6 +189,11 @@ defmodule Searex.Engines.Generic.HtmlEngine do
       {:content_xpath, v} -> {:content_selector, xpath_to_css(v)}
       {:thumbnail_xpath, v} -> {:thumbnail_selector, xpath_to_css(v)}
       {:suggestion_xpath, v} -> {:suggestion_selector, xpath_to_css(v)}
+      {:author_xpath, v} -> {:author_selector, xpath_to_css(v)}
+      {:published_date_xpath, v} -> {:published_date_selector, xpath_to_css(v)}
+      {:img_src_xpath, v} -> {:img_src_selector, xpath_to_css(v)}
+      {:width_xpath, v} -> {:width_selector, xpath_to_css(v)}
+      {:height_xpath, v} -> {:height_selector, xpath_to_css(v)}
       {k, v} -> {k, v}
     end)
   end
@@ -270,25 +321,36 @@ defmodule Searex.Engines.Generic.HtmlEngine do
   end
 
   defp extract_result_from_container(config, container) do
-    url = extract_value(container, config.url_selector, config)
-    title = extract_text_value(container, config.title_selector)
+    fields = %{
+      url: extract_value(container, config.url_selector, config),
+      title: extract_text_value(container, config.title_selector),
+      content: extract_text_value(container, config.content_selector),
+      author: extract_text_value(container, config[:author_selector]),
+      published_date: extract_text_value(container, config[:published_date_selector]),
+      thumbnail: extract_value(container, config.thumbnail_selector, config),
+      img_src: extract_value(container, config[:img_src_selector], config),
+      width: extract_text_value(container, config[:width_selector]),
+      height: extract_text_value(container, config[:height_selector]),
+      package_name: extract_text_value(container, config[:package_name_selector]),
+      version: extract_text_value(container, config[:version_selector]),
+      licenses: extract_text_value(container, config[:licenses_selector]),
+      keywords: extract_text_value(container, config[:keywords_selector])
+    }
 
-    if url && title && title != "" do
-      content = extract_text_value(container, config.content_selector) || ""
-      thumbnail = extract_value(container, config.thumbnail_selector, config)
+    # Resolve relative URLs
+    fields =
+      fields
+      |> resolve_field_url(:url, config.search_url)
+      |> resolve_field_url(:thumbnail, config.search_url)
+      |> resolve_field_url(:img_src, config.search_url)
 
-      result = %SearchResult{
-        url: resolve_url(url, config.search_url),
-        title: String.trim(title),
-        content: String.trim(content),
-        engine: config[:name] || "html_engine"
-      }
+    ResultBuilder.build(fields, config)
+  end
 
-      if thumbnail do
-        %{result | thumbnail: resolve_url(thumbnail, config.search_url)}
-      else
-        result
-      end
+  defp resolve_field_url(fields, key, base_url) do
+    case Map.get(fields, key) do
+      nil -> fields
+      url -> Map.put(fields, key, resolve_url(url, base_url))
     end
   end
 

@@ -5,39 +5,11 @@ defmodule Searex.Engines.Photon do
 
   See: https://photon.komoot.io
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @api_url "https://photon.komoot.io/api"
-
-  @impl true
-  def tags, do: ~w[map location geocoding]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://photon.komoot.io/",
-      wikidata_id: nil,
-      official_api_documentation: "https://github.com/komoot/photon",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["map"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: true,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

@@ -6,36 +6,6 @@ defmodule Searex.Engines.BitbucketTest do
 
   @moduletag :integration
 
-  describe "about/0" do
-    test "returns engine information" do
-      about = Bitbucket.about()
-
-      assert about.website == "https://bitbucket.org"
-      assert about.wikidata_id == "Q2493781"
-      assert about.use_official_api == true
-      assert about.require_api_key == false
-      assert about.results == "JSON"
-    end
-  end
-
-  describe "config/0" do
-    test "returns engine configuration" do
-      config = Bitbucket.config()
-
-      assert config.paging == true
-      assert config.categories == ["it", "repositories"]
-      assert config.results_per_page == 20
-      assert config.language_support == true
-      assert config.max_page == 50
-    end
-  end
-
-  describe "tags/0" do
-    test "returns correct tags" do
-      assert Bitbucket.tags() == ~w[it repositories bitbucket]
-    end
-  end
-
   describe "response/1" do
     test "parses Bitbucket API response correctly" do
       mock_response = %{

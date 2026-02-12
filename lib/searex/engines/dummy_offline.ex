@@ -3,37 +3,9 @@ defmodule Searex.Engines.DummyOffline do
   Dummy Offline engine that returns mock results without HTTP requests.
   Used for testing and development.
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: nil,
-      wikidata_id: nil,
-      official_api_documentation: nil,
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["test"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
-
-  @impl true
-  def tags, do: ~w[test offline]
 
   @impl true
   def request(query, _params) do

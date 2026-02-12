@@ -5,39 +5,11 @@ defmodule Searex.Engines.Metacpan do
 
   See: https://metacpan.org
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.Package
 
   @api_url "https://fastapi.metacpan.org/v1/file/_search"
-
-  @impl true
-  def tags, do: ~w[it packages perl]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://metacpan.org/",
-      wikidata_id: "Q841507",
-      official_api_documentation: "https://github.com/metacpan/metacpan-api/blob/master/docs/API-docs.md",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: ["it", "packages"],
-      results_per_page: 20,
-      safesearch: false,
-      language_support: false,
-      max_page: 10
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do

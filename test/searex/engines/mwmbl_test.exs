@@ -3,39 +3,6 @@ defmodule Searex.Engines.MwmblTest do
 
   alias Searex.Engines.Mwmbl
 
-  describe "tags/0" do
-    test "returns expected tags" do
-      assert Mwmbl.tags() == ~w[general web]
-    end
-  end
-
-  describe "about/0" do
-    test "returns correct about information" do
-      about = Mwmbl.about()
-
-      assert about.website == "https://github.com/mwmbl/mwmbl"
-      assert about.wikidata_id == nil
-      assert about.official_api_documentation == nil
-      assert about.use_official_api == true
-      assert about.require_api_key == false
-      assert about.results == "JSON"
-    end
-  end
-
-  describe "config/0" do
-    test "returns correct configuration" do
-      config = Mwmbl.config()
-
-      assert config.paging == false
-      assert config.time_range_support == false
-      assert config.categories == ["general"]
-      assert config.results_per_page == 10
-      assert config.safesearch == false
-      assert config.language_support == false
-      assert config.max_page == 1
-    end
-  end
-
   describe "request/2" do
     test "fetches search results successfully" do
       with_cassette "mwmbl_elixir" do

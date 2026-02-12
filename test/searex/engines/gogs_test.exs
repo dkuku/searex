@@ -6,35 +6,6 @@ defmodule Searex.Engines.GogsTest do
 
   @moduletag :integration
 
-  describe "about/0" do
-    test "returns engine information" do
-      about = Gogs.about()
-
-      assert about.website == "https://gogs.io"
-      assert about.wikidata_id == "Q18127056"
-      assert about.use_official_api == true
-      assert about.require_api_key == false
-      assert about.results == "JSON"
-    end
-  end
-
-  describe "config/0" do
-    test "returns engine configuration" do
-      config = Gogs.config()
-
-      assert config.paging == true
-      assert config.categories == ["it", "repositories"]
-      assert config.results_per_page == 30
-      assert config.max_page == 50
-    end
-  end
-
-  describe "tags/0" do
-    test "returns correct tags" do
-      assert Gogs.tags() == ~w[it repositories gogs]
-    end
-  end
-
   describe "response/1" do
     test "parses Gogs API response with data wrapper correctly" do
       mock_response = %{

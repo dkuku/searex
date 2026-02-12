@@ -5,39 +5,11 @@ defmodule Searex.Engines.Gitbook do
 
   See: https://www.gitbook.com
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Results.SearchResult
 
   @base_url "https://www.gitbook.com"
-
-  @impl true
-  def tags, do: ~w[documentation it]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://www.gitbook.com/",
-      wikidata_id: "Q23766733",
-      official_api_documentation: "https://developer.gitbook.com/",
-      use_official_api: false,
-      require_api_key: false,
-      results: "HTML"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: false,
-      time_range_support: false,
-      categories: ["it"],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 1
-    }
-  end
 
   @impl true
   def request(query, _params \\ %{}) do

@@ -2,40 +2,12 @@ defmodule Searex.Engines.Fyyd do
   @moduledoc """
   Fyyd podcast search engine implementation
   """
-  @behaviour Searex.Engine
+  @behaviour Searex.Engine.Custom
 
   alias Searex.Http
   alias Searex.Results.SearchResult
 
   @base_url "https://api.fyyd.de"
-
-  @impl true
-  def tags, do: ~w[podcast audio]
-
-  @impl true
-  def about do
-    %Searex.About{
-      website: "https://fyyd.de",
-      wikidata_id: nil,
-      official_api_documentation: "https://github.com/eazyliving/fyyd-api",
-      use_official_api: true,
-      require_api_key: false,
-      results: "JSON"
-    }
-  end
-
-  @impl true
-  def config do
-    %Searex.Config{
-      paging: true,
-      time_range_support: false,
-      categories: [],
-      results_per_page: 10,
-      safesearch: false,
-      language_support: false,
-      max_page: 50
-    }
-  end
 
   @impl true
   def request(query, params \\ %{}) do
