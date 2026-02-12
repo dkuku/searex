@@ -720,14 +720,6 @@ defmodule Mix.Tasks.Engines.GenerateYaml do
     end
   end
 
-  defp is_simple_value?(v) when is_binary(v), do: true
-  defp is_simple_value?(v) when is_integer(v), do: true
-  defp is_simple_value?(v) when is_float(v), do: true
-  defp is_simple_value?(v) when is_boolean(v), do: true
-  defp is_simple_value?(v) when is_atom(v), do: true
-  defp is_simple_value?(v) when is_list(v), do: Enum.all?(v, &is_simple_value?/1)
-  defp is_simple_value?(_), do: false
-
   defp yaml_value(value) when is_integer(value), do: "#{value}"
   defp yaml_value(value) when is_float(value), do: "#{value}"
   defp yaml_value(true), do: "true"
@@ -736,4 +728,12 @@ defmodule Mix.Tasks.Engines.GenerateYaml do
   defp yaml_value(value) when is_map(value), do: inspect(value)
   defp yaml_value(value) when is_list(value), do: inspect(value)
   defp yaml_value(value), do: "\"#{value}\""
+
+  defp is_simple_value?(v) when is_binary(v), do: true
+  defp is_simple_value?(v) when is_integer(v), do: true
+  defp is_simple_value?(v) when is_float(v), do: true
+  defp is_simple_value?(v) when is_boolean(v), do: true
+  defp is_simple_value?(v) when is_atom(v), do: true
+  defp is_simple_value?(v) when is_list(v), do: Enum.all?(v, &is_simple_value?/1)
+  defp is_simple_value?(_), do: false
 end

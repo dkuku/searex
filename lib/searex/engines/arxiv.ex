@@ -52,11 +52,11 @@ defmodule Searex.Engines.Arxiv do
     entries = :xmerl_xpath.string(~c"//entry", xml)
 
     Enum.map(entries, fn entry ->
-      title = get_text(entry, ~c"./title/text()")
-      id = get_text(entry, ~c"./id/text()")
-      summary = get_text(entry, ~c"./summary/text()")
+      title = get_text(entry, "./title/text()")
+      id = get_text(entry, "./id/text()")
+      summary = get_text(entry, "./summary/text()")
       authors = get_authors(entry)
-      published = get_text(entry, ~c"./published/text()")
+      published = get_text(entry, "./published/text()")
 
       published_date = parse_date(published)
 

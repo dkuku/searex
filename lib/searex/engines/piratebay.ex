@@ -12,11 +12,11 @@ defmodule Searex.Engines.Piratebay do
   @base_url "https://thepiratebay.org"
   @api_url "https://apibay.org"
 
-  @trackers [
-    "udp://tracker.coppersurfer.tk:6969/announce",
-    "udp://tracker.opentrackr.org:1337",
-    "udp://tracker.leechers-paradise.org:6969/announce"
-  ]
+  # @trackers [
+  #   "udp://tracker.coppersurfer.tk:6969/announce",
+  #   "udp://tracker.opentrackr.org:1337",
+  #   "udp://tracker.leechers-paradise.org:6969/announce"
+  # ]
 
   @impl true
   def request(query, params \\ %{}) do

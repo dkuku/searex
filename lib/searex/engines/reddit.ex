@@ -13,7 +13,7 @@ defmodule Searex.Engines.Reddit do
 
   @impl true
   def request(query, params \\ %{}) do
-    page = params["pageno"] || 1
+    _page = params["pageno"] || 1
     time_range = params["time_range"] || "all"
     after_param = params["after"] || ""
 
