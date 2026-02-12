@@ -269,8 +269,7 @@
 
 
 - name: apk_mirror
-  engine_type: custom
-  module: Searex.Engines.ApkMirror
+  engine_type: html_engine
   shortcut: apkm
   disabled: true
   timeout: 4.0
@@ -284,6 +283,11 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+  search_url: "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&page={pageno}&s={query}"
+  results_selector: "div#content div.listWidget > div > div.appRow"
+  url_selector: "h5 a@href"
+  title_selector: "h5 a"
+  thumbnail_selector: "img@src"
 
 
 
@@ -314,24 +318,6 @@
   timeout: 5.0
 
 
-
-- name: apple_app_store
-  engine_type: custom
-  module: Searex.Engines.AppleAppStore
-  shortcut: aps
-  disabled: true
-  categories: [files, apps]
-  tags: [apps, apple, ios, itunes]
-  paging: true
-  results_per_page: 30
-  max_page: 200
-  about:
-    website: "https://www.apple.com/app-store/"
-    wikidata_id: Q368215
-    official_api_documentation: "https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/"
-    use_official_api: true
-    require_api_key: false
-    results: JSON
 
 
 
@@ -1182,13 +1168,13 @@
 
 
 - name: duden
-  engine_type: custom
-  module: Searex.Engines.Duden
+  engine_type: html_engine
   shortcut: du
   disabled: true
   categories: [dictionaries]
   tags: [dictionary, german]
   paging: true
+  first_page_num: 0
   results_per_page: 10
   max_page: 10
   about:
@@ -1197,17 +1183,33 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+  search_url: "https://www.duden.de/suchen/dudenonline/{query}?page={pageno}"
+  results_selector: "section:not(.essay)"
+  url_selector: "h2 a@href"
+  title_selector: "h2 a"
+  content_selector: "p"
 
 
 
 - name: ebay
-  engine_type: custom
-  module: Searex.Engines.Ebay
+  engine_type: html_engine
   shortcut: eb
   disabled: true
   timeout: 5
-  extra:
-    base_url: "https://www.ebay.com"
+  categories: [shopping]
+  tags: [shopping, products]
+  paging: true
+  about:
+    website: "https://www.ebay.com"
+    use_official_api: false
+    require_api_key: false
+    results: HTML
+  search_url: "https://www.ebay.com/sch/i.html?_nkw={query}&_pgn={pageno}"
+  results_selector: "li.s-item"
+  url_selector: "a.s-item__link@href"
+  title_selector: "h3.s-item__title, div.s-item__title span"
+  content_selector: "span.s-item__price"
+  thumbnail_selector: "img.s-item__image-img@src"
 
 
 
@@ -1307,25 +1309,6 @@
   title_xpath: "//a[contains(@class, \"word__name--\")]"
   content_xpath: "//section[contains(@class, \"word__defination\")]"
   first_page_num: 1
-
-
-
-- name: f_droid
-  engine_type: custom
-  module: Searex.Engines.FDroid
-  shortcut: fd
-  disabled: true
-  categories: [files, apps]
-  tags: [files, apps, android, foss]
-  paging: true
-  results_per_page: 20
-  max_page: 10
-  about:
-    website: "https://f-droid.org/"
-    wikidata_id: Q1386210
-    use_official_api: false
-    require_api_key: false
-    results: HTML
 
 
 
@@ -1497,8 +1480,7 @@
 
 
 - name: geizhals
-  engine_type: custom
-  module: Searex.Engines.Geizhals
+  engine_type: html_engine
   shortcut: geiz
   disabled: true
   categories: [shopping]
@@ -1512,6 +1494,12 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+  search_url: "https://geizhals.de/?fs={query}&pg={pageno}&toggle_all=1"
+  results_selector: "article.listview__item"
+  url_selector: "a.listview__name-link@href"
+  title_selector: "h3.listview__name"
+  content_selector: "a.listview__price-link"
+  thumbnail_selector: "img.listview__image@src"
 
 
 
@@ -1661,16 +1649,6 @@
   published_date_query: created_at
   published_date_format: iso8601
   metadata_template: "Language: {language} | Stars: {stars_count} | Forks: {forks_count} | Issues: {open_issues_count}"
-
-
-- name: gitea.com
-  engine_type: custom
-  module: Searex.Engines.Gitea
-  shortcut: gitea
-  disabled: true
-  extra:
-    base_url: "https://gitea.com"
-
 
 
 - name: gogs
@@ -2377,31 +2355,6 @@
   thumbnail_query: image/url
 
 
-- name: library_genesis
-  engine_type: custom
-  module: Searex.Engines.LibraryGenesis
-  shortcut: lg
-  disabled: true
-  timeout: 7.0
-  categories: [files]
-  tags: [books, science, academic]
-  paging: true
-  results_per_page: 25
-  max_page: 10
-  about:
-    website: "https://libgen.is/"
-    wikidata_id: Q22017206
-    use_official_api: false
-    require_api_key: false
-    results: HTML
-  extra:
-    content_xpath: "//td/a[1][contains(@href,\"=author\")]/text()"
-    search_url: "https://libgen.rs/search.php?req={query}"
-    title_xpath: "//a[contains(@href,\"book/\")]/text()[1]"
-    url_xpath: "//a[contains(@href,\"book/index.php?md5\")]/@href"
-
-
-
 - name: libretranslate
   engine_type: custom
   module: Searex.Engines.Libretranslate
@@ -2480,13 +2433,14 @@
 
 
 - name: loc
-  engine_type: custom
-  module: Searex.Engines.Loc
+  engine_type: json_engine
   shortcut: loc
   disabled: true
   categories: [images]
   tags: [images, archives, history]
   paging: true
+  page_size: 25
+  first_page_num: 1
   results_per_page: 25
   max_page: 10
   about:
@@ -2496,6 +2450,13 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://www.loc.gov/search/?q={query}&fo=json&sp={pageno}&c=25"
+  results_query: results
+  url_query: url
+  title_query: title
+  content_query: description/0
+  thumbnail_query: image_url/0
+  published_date_query: date
 
 
 
@@ -2624,14 +2585,6 @@
 
 
 
-- name: media.ccc.de
-  engine_type: custom
-  module: Searex.Engines.CccMedia
-  shortcut: c3tv
-  disabled: true
-
-
-
 - name: mediathekviewweb
   engine_type: custom
   module: Searex.Engines.Mediathekviewweb
@@ -2683,13 +2636,14 @@
 
 
 - name: microsoft_learn
-  engine_type: custom
-  module: Searex.Engines.MicrosoftLearn
+  engine_type: json_engine
   shortcut: msl
   disabled: true
   categories: [it]
   tags: [it, documentation, microsoft]
   paging: true
+  page_size: 10
+  first_page_num: 0
   results_per_page: 10
   max_page: 10
   about:
@@ -2698,6 +2652,11 @@
     use_official_api: false
     require_api_key: false
     results: JSON
+  search_url: "https://learn.microsoft.com/api/search?search={query}&locale=en-us&$top=10&$skip={pageno}&expandScope=true"
+  results_query: results
+  url_query: url
+  title_query: title
+  content_query: description
 
 
 
@@ -3012,8 +2971,7 @@
 
 
 - name: onesearch
-  engine_type: custom
-  module: Searex.Engines.Onesearch
+  engine_type: html_engine
   categories: [general]
   tags: [general, web]
   paging: true
@@ -3024,6 +2982,11 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+  search_url: "https://www.onesearch.com/yhs/search?q={query}&pn={pageno}"
+  results_selector: "div.algo"
+  url_selector: "a.title@href"
+  title_selector: "a.title"
+  content_selector: "p.abstract"
 
 
 
@@ -3095,8 +3058,7 @@
 
 
 - name: openclipart
-  engine_type: custom
-  module: Searex.Engines.Openclipart
+  engine_type: html_engine
   shortcut: ocl
   disabled: true
   timeout: 30
@@ -3111,6 +3073,11 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+  search_url: "https://openclipart.org/search/?query={query}&p={pageno}"
+  results_selector: "div.gallery > div.artwork"
+  url_selector: "a@href"
+  title_selector: "img@alt"
+  thumbnail_selector: "img@src"
 
 
 
@@ -4256,8 +4223,7 @@
 
 
 - name: svgrepo
-  engine_type: custom
-  module: Searex.Engines.Svgrepo
+  engine_type: html_engine
   shortcut: svg
   disabled: true
   timeout: 10.0
@@ -4273,6 +4239,11 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+  search_url: "https://www.svgrepo.com/vectors/{query}/{pageno}/"
+  results_selector: "div.style_nodeListing__7Nmro > div"
+  url_selector: "a@href"
+  title_selector: "a@title"
+  thumbnail_selector: "img@src"
 
 
 

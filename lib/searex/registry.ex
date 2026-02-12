@@ -70,19 +70,10 @@ defmodule Searex.Registry do
     # Load disabled engines config
     DisabledEngines.load()
 
-    # Try loading from engines.yml first (YAML-first approach)
+    # Load all engines from engines.yml (generic modules already compiled)
     yaml_refs = EngineLoader.load_engine_refs()
-
-    if yaml_refs != [] do
-      # YAML-first: all engines come from engines.yml
-      :persistent_term.put(:searex_engine_refs, yaml_refs)
-      {:ok, length(yaml_refs)}
-    else
-      # Fallback: load dynamic engines from settings.yml (legacy)
-      dynamic_refs = load_dynamic_engine_refs()
-      :persistent_term.put(:searex_dynamic_engine_refs, dynamic_refs)
-      {:ok, length(dynamic_refs)}
-    end
+    :persistent_term.put(:searex_engine_refs, yaml_refs)
+    {:ok, length(yaml_refs)}
   end
 
   @doc """
@@ -253,45 +244,13 @@ defmodule Searex.Registry do
     all_refs(:all) |> Enum.map(& &1.module)
   end
 
-  defp all_refs(:all), do: yaml_engine_refs() ++ dynamic_engine_refs()
+  defp all_refs(:all), do: yaml_engine_refs()
   defp all_refs(:static), do: yaml_engine_refs()
-  defp all_refs(:dynamic), do: yaml_engine_refs() ++ dynamic_engine_refs()
+  defp all_refs(:dynamic), do: yaml_engine_refs()
 
   defp yaml_engine_refs do
     :persistent_term.get(:searex_engine_refs, [])
   end
-
-  defp dynamic_engine_refs do
-    :persistent_term.get(:searex_dynamic_engine_refs, [])
-  end
-
-  defp load_dynamic_engine_refs do
-    EngineLoader.load_engines()
-    |> Map.values()
-    |> Enum.map(fn engine ->
-      case EngineLoader.create_engine_module(engine) do
-        {:ok, module} ->
-          %EngineRef{
-            name: engine.name,
-            module: module,
-            source: :dynamic,
-            categories: normalize_list(Map.get(engine.config, :categories, [])),
-            tags: normalize_list(Map.get(engine.config, :tags, [])),
-            shortcut: Map.get(engine.config, :shortcut),
-            disabled: Map.get(engine.config, :disabled, false),
-            timeout: Map.get(engine.config, :timeout, 3.0)
-          }
-
-        {:error, _} ->
-          nil
-      end
-    end)
-    |> Enum.reject(&is_nil/1)
-  end
-
-  defp normalize_list(nil), do: []
-  defp normalize_list(list) when is_list(list), do: list
-  defp normalize_list(str) when is_binary(str), do: [str]
 
   defp maybe_filter_enabled(refs, true) do
     disabled_names = DisabledEngines.names()
