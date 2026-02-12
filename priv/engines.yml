@@ -21,6 +21,7 @@
 #   about: {website, wikidata_id, ...}
 #   # Generic engine fields: search_url, results_query, etc.
 
+
 - name: Torznab EZTV
   engine_type: custom
   module: Searex.Engines.Torznab
@@ -30,6 +31,7 @@
     show_magnet_links: true
     show_torrent_files: false
     torznab_categories: [2000, 5000]
+
 
 - name: acfun
   engine_type: custom
@@ -48,6 +50,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: adobe stock
   engine_type: custom
   module: Searex.Engines.AdobeStock
@@ -59,6 +62,7 @@
   extra:
     adobe_content_types: ["photo", "illustration", "zip_vector", "template", "3d", "image"]
     adobe_order: relevance
+
 
 - name: adobe stock audio
   engine_type: custom
@@ -72,6 +76,7 @@
     adobe_content_types: ["audio"]
     adobe_order: relevance
 
+
 - name: adobe stock video
   engine_type: custom
   module: Searex.Engines.AdobeStock
@@ -83,6 +88,7 @@
   extra:
     adobe_content_types: ["video"]
     adobe_order: relevance
+
 
 - name: adobe_stock
   engine_type: custom
@@ -105,6 +111,7 @@
     adobe_content_types: ["photo", "illustration", "zip_vector", "template", "3d", "image"]
     adobe_order: relevance
 
+
 - name: ads
   engine_type: custom
   module: Searex.Engines.Ads
@@ -120,6 +127,7 @@
     use_official_api: true
     require_api_key: true
     results: JSON
+
 
 - name: ahmia
   engine_type: custom
@@ -140,11 +148,13 @@
   extra:
     enable_http: true
 
+
 - name: alpine linux packages
   engine_type: custom
   module: Searex.Engines.Alpinelinux
   shortcut: alp
   disabled: true
+
 
 - name: alpinelinux
   engine_type: custom
@@ -163,6 +173,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: anaconda
   engine_type: html_engine
   shortcut: conda
@@ -178,6 +189,7 @@
   content_xpath: "./td[h5]/text()"
   first_page_num: 0
 
+
 - name: annas archive
   engine_type: html_engine
   shortcut: aa
@@ -189,6 +201,7 @@
   title_selector: "a[href^='/md5']"
   content_selector: "div.relative"
   thumbnail_selector: "img@src"
+
 
 - name: annas_archive
   engine_type: html_engine
@@ -212,6 +225,7 @@
   title_selector: "a[href^='/md5']"
   content_selector: "div.relative"
   thumbnail_selector: "img@src"
+
 
 - name: ansa
   engine_type: html_engine
@@ -238,6 +252,7 @@
   content_selector: "p"
   thumbnail_selector: "img@src"
 
+
 - name: apk_mirror
   engine_type: custom
   module: Searex.Engines.ApkMirror
@@ -255,11 +270,24 @@
     require_api_key: false
     results: HTML
 
+
 - name: apple app store
-  engine_type: custom
-  module: Searex.Engines.AppleAppStore
+  engine_type: json_engine
   shortcut: aps
   disabled: true
+  search_url: "https://itunes.apple.com/search?term={query}&media=software&explicit=No&limit=30&offset={pageno}"
+  page_size: 30
+  first_page_num: 0
+  results_query: results
+  url_query: trackViewUrl
+  title_query: trackName
+  content_query: description
+  author_query: sellerName
+  published_date_query: currentVersionReleaseDate
+  published_date_format: iso8601
+  thumbnail_query: artworkUrl100
+  headers:
+    accept: application/json
 
 - name: apple maps
   engine_type: custom
@@ -267,6 +295,7 @@
   shortcut: apm
   disabled: true
   timeout: 5.0
+
 
 - name: apple_app_store
   engine_type: custom
@@ -286,6 +315,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: apple_maps
   engine_type: custom
   module: Searex.Engines.AppleMaps
@@ -303,10 +333,12 @@
     require_api_key: false
     results: JSON
 
+
 - name: arch linux wiki
   engine_type: custom
   module: Searex.Engines.Archlinux
   shortcut: al
+
 
 - name: archlinux
   engine_type: custom
@@ -323,6 +355,7 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+
 
 - name: artic
   engine_type: custom
@@ -342,6 +375,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: arxiv
   engine_type: custom
   module: Searex.Engines.Arxiv
@@ -358,6 +392,7 @@
     use_official_api: true
     require_api_key: false
     results: XML
+
 
 - name: ask
   engine_type: html_engine
@@ -380,6 +415,7 @@
   title_selector: "a.PartialSearchResults-item-title-link"
   content_selector: "p.PartialSearchResults-item-abstract"
 
+
 - name: baidu
   engine_type: custom
   module: Searex.Engines.Baidu
@@ -400,6 +436,7 @@
   extra:
     baidu_category: general
 
+
 - name: baidu images
   engine_type: custom
   module: Searex.Engines.Baidu
@@ -410,6 +447,7 @@
   extra:
     baidu_category: images
 
+
 - name: baidu kaifa
   engine_type: custom
   module: Searex.Engines.Baidu
@@ -419,6 +457,7 @@
   tags: [it]
   extra:
     baidu_category: it
+
 
 - name: bandcamp
   engine_type: custom
@@ -437,6 +476,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: bilibili
   engine_type: custom
   module: Searex.Engines.Bilibili
@@ -453,6 +493,7 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+
 
 - name: bing
   engine_type: custom
@@ -472,6 +513,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: bitbucket
   engine_type: html_engine
@@ -493,6 +535,7 @@
   title_xpath: "//article[@class=\"repo-summary\"]//a[@class=\"repo-link\"]"
   content_xpath: "//article[@class=\"repo-summary\"]/p"
 
+
 - name: bitchute
   engine_type: custom
   module: Searex.Engines.Bitchute
@@ -509,6 +552,7 @@
     use_official_api: false
     require_api_key: false
     results: JSON
+
 
 - name: bpb
   engine_type: html_engine
@@ -531,6 +575,7 @@
   title_selector: "h3, h2"
   content_selector: "p"
 
+
 - name: brave
   engine_type: custom
   module: Searex.Engines.Brave
@@ -551,6 +596,7 @@
   extra:
     brave_category: search
 
+
 - name: brave.images
   engine_type: custom
   module: Searex.Engines.Brave
@@ -559,6 +605,7 @@
   tags: [images, web]
   extra:
     brave_category: images
+
 
 - name: brave.news
   engine_type: custom
@@ -569,6 +616,7 @@
   extra:
     brave_category: news
 
+
 - name: brave.videos
   engine_type: custom
   module: Searex.Engines.Brave
@@ -577,6 +625,7 @@
   tags: [videos, web]
   extra:
     brave_category: videos
+
 
 - name: bt4g
   engine_type: custom
@@ -593,6 +642,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: caddy.community
   engine_type: custom
   module: Searex.Engines.Discourse
@@ -603,9 +653,9 @@
   extra:
     base_url: "https://caddy.community"
 
+
 - name: ccc_media
-  engine_type: custom
-  module: Searex.Engines.CccMedia
+  engine_type: json_engine
   shortcut: c3tv
   disabled: true
   categories: [videos]
@@ -619,10 +669,17 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://api.media.ccc.de/public/events/search?q={query}&page={pageno}"
+  results_query: events
+  url_query: frontend_link
+  title_query: title
+  content_query: description
+  thumbnail_query: thumb_url
+  published_date_query: date
+  published_date_format: iso8601
 
 - name: chefkoch
-  engine_type: custom
-  module: Searex.Engines.Chefkoch
+  engine_type: json_engine
   shortcut: chef
   categories: [recipes]
   tags: [recipes, food, german]
@@ -635,10 +692,17 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://api.chefkoch.de/v2/search/recipe?query={query}&offset={pageno}&limit=20"
+  page_size: 20
+  first_page_num: 0
+  results_query: results
+  url_query: recipe/siteUrl
+  title_query: recipe/title
+  content_query: recipe/subtitle
+  thumbnail_query: recipe/previewImageUrlTemplate
 
 - name: codeberg
-  engine_type: custom
-  module: Searex.Engines.Codeberg
+  engine_type: json_engine
   shortcut: cb
   disabled: true
   categories: [it, repositories]
@@ -655,6 +719,15 @@
     results: JSON
   extra:
     base_url: "https://codeberg.org"
+  search_url: "https://codeberg.org/api/v1/repos/search?q={query}&sort=stars&order=desc&limit=30&page={pageno}"
+  results_query: data
+  url_query: html_url
+  title_query: full_name
+  content_query: description
+  author_query: owner/login
+  published_date_query: created_at
+  published_date_format: iso8601
+  metadata_template: "Language: {language} | Stars: {stars_count} | Forks: {forks_count} | Issues: {open_issues_count} | Branch: {default_branch}"
 
 - name: core
   engine_type: custom
@@ -676,6 +749,7 @@
   extra:
     api_key: 
 
+
 - name: core.ac.uk
   engine_type: custom
   module: Searex.Engines.Core
@@ -683,6 +757,7 @@
   disabled: true
   extra:
     api_key: 
+
 
 - name: cppreference
   engine_type: html_engine
@@ -699,6 +774,7 @@
   results_selector: "div.mw-search-result-heading"
   url_selector: "a@href"
   title_selector: "a"
+
 
 - name: crates
   engine_type: custom
@@ -719,12 +795,14 @@
     require_api_key: false
     results: JSON
 
+
 - name: crates.io
   engine_type: custom
   module: Searex.Engines.Packages.Crates
   shortcut: crates
   disabled: true
   timeout: 6.0
+
 
 - name: crossref
   engine_type: custom
@@ -745,6 +823,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: crowdview
   engine_type: json_engine
   shortcut: cv
@@ -761,10 +840,12 @@
   title_html_to_text: true
   content_html_to_text: true
 
+
 - name: currency
   engine_type: custom
   module: Searex.Engines.CurrencyConvert
   shortcut: cc
+
 
 - name: currency_convert
   engine_type: custom
@@ -781,9 +862,9 @@
     require_api_key: false
     results: JSONP
 
+
 - name: dailymotion
-  engine_type: custom
-  module: Searex.Engines.Dailymotion
+  engine_type: json_engine
   shortcut: dm
   categories: [videos]
   tags: [videos]
@@ -798,6 +879,14 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://api.dailymotion.com/videos?search={query}&page={pageno}&limit=20&family_filter=false&fields=allow_embed,description,title,created_time,duration,url,thumbnail_360_url,id&sort=relevance"
+  results_query: list
+  url_query: url
+  title_query: title
+  content_query: description
+  thumbnail_query: thumbnail_360_url
+  published_date_query: created_time
+  published_date_format: unix_timestamp
 
 - name: deep_l
   engine_type: custom
@@ -817,9 +906,9 @@
     require_api_key: true
     results: JSON
 
+
 - name: deezer
-  engine_type: custom
-  module: Searex.Engines.Deezer
+  engine_type: json_engine
   shortcut: dz
   disabled: true
   categories: [music]
@@ -834,6 +923,14 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://api.deezer.com/search?q={query}&index={pageno}"
+  page_size: 25
+  first_page_num: 0
+  results_query: data
+  url_query: link
+  title_query: title
+  content_query: artist/name
+  metadata_template: "https://www.deezer.com/plugins/player?type=tracks&id={id}"
 
 - name: destatis
   engine_type: html_engine
@@ -856,6 +953,7 @@
   title_selector: "a"
   content_selector: "p"
 
+
 - name: deviantart
   engine_type: custom
   module: Searex.Engines.Deviantart
@@ -873,6 +971,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: dictzone
   engine_type: custom
   module: Searex.Engines.Dictzone
@@ -887,6 +986,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: digbt
   engine_type: custom
   module: Searex.Engines.Digbt
@@ -900,6 +1000,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: discourse
   engine_type: custom
@@ -922,6 +1023,7 @@
   extra:
     base_url: "https://discuss.python.org"
 
+
 - name: discuss.python
   engine_type: custom
   module: Searex.Engines.Discourse
@@ -932,16 +1034,28 @@
   extra:
     base_url: "https://discuss.python.org"
 
+
 - name: docker hub
-  engine_type: custom
-  module: Searex.Engines.DockerHub
+  engine_type: json_engine
   shortcut: dh
   categories: [it, packages]
   tags: [it, packages]
+  search_url: "https://hub.docker.com/api/search/v3/catalog/search?query={query}&from={pageno}&size=10"
+  paging: true
+  page_size: 10
+  first_page_num: 0
+  results_query: results
+  result_type: package
+  package_name_query: name
+  url_template: "https://hub.docker.com/r/{slug}"
+  content_query: short_description
+  maintainers_query: publisher/name
+  published_date_query: updated_at
+  published_date_format: iso8601
+  metadata_template: "{star_count} stars"
 
 - name: docker_hub
-  engine_type: custom
-  module: Searex.Engines.DockerHub
+  engine_type: json_engine
   shortcut: dh
   categories: [it, packages]
   tags: [it, packages, docker, containers]
@@ -955,6 +1069,18 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://hub.docker.com/api/search/v3/catalog/search?query={query}&from={pageno}&size=10"
+  page_size: 10
+  first_page_num: 0
+  results_query: results
+  result_type: package
+  package_name_query: name
+  url_template: "https://hub.docker.com/r/{slug}"
+  content_query: short_description
+  maintainers_query: publisher/name
+  published_date_query: updated_at
+  published_date_format: iso8601
+  metadata_template: "{star_count} stars"
 
 - name: dokuwiki
   engine_type: custom
@@ -970,6 +1096,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: duck_duck_go
   engine_type: custom
@@ -988,6 +1115,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: duden
   engine_type: custom
   module: Searex.Engines.Duden
@@ -1005,6 +1133,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: ebay
   engine_type: custom
   module: Searex.Engines.Ebay
@@ -1013,6 +1142,7 @@
   timeout: 5
   extra:
     base_url: "https://www.ebay.com"
+
 
 - name: emojipedia
   engine_type: html_engine
@@ -1033,6 +1163,7 @@
   url_selector: "@href"
   title_selector: "."
 
+
 - name: encyclosearch
   engine_type: json_engine
   shortcut: es
@@ -1052,6 +1183,7 @@
   title_query: Title
   content_query: Description
 
+
 - name: erowid
   engine_type: html_engine
   shortcut: ew
@@ -1070,6 +1202,7 @@
   first_page_num: 0
   page_size: 30
 
+
 - name: etools
   engine_type: custom
   module: Searex.Engines.Etools
@@ -1082,6 +1215,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: etymonline
   engine_type: html_engine
@@ -1101,6 +1235,7 @@
   content_xpath: "//section[contains(@class, \"word__defination\")]"
   first_page_num: 1
 
+
 - name: f_droid
   engine_type: custom
   module: Searex.Engines.FDroid
@@ -1118,6 +1253,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: fdroid
   engine_type: html_engine
   shortcut: fd
@@ -1134,6 +1270,7 @@
   content_xpath: ".//span[@class=\"package-summary\"]"
   thumbnail_xpath: ".//img[@class=\"package-icon\"]/@src"
 
+
 - name: find_that_meme
   engine_type: custom
   module: Searex.Engines.FindThatMeme
@@ -1149,6 +1286,7 @@
     use_official_api: false
     require_api_key: false
     results: JSON
+
 
 - name: flickr
   engine_type: custom
@@ -1167,6 +1305,7 @@
     require_api_key: true
     results: JSON
 
+
 - name: flickr_api
   engine_type: custom
   module: Searex.Engines.Flickr
@@ -1174,6 +1313,7 @@
   disabled: true
   categories: [images]
   tags: [images]
+
 
 - name: flickr_noapi
   engine_type: custom
@@ -1192,9 +1332,9 @@
     require_api_key: false
     results: HTML
 
+
 - name: forgejo
-  engine_type: custom
-  module: Searex.Engines.Forgejo
+  engine_type: json_engine
   categories: [it, repositories]
   tags: [it, repositories, forgejo]
   paging: true
@@ -1207,6 +1347,15 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://codeberg.org/api/v1/repos/search?q={query}&sort=stars&order=desc&limit=30&page={pageno}"
+  results_query: data
+  url_query: html_url
+  title_query: full_name
+  content_query: description
+  author_query: owner/login
+  published_date_query: created_at
+  published_date_format: iso8601
+  metadata_template: "Language: {language} | Stars: {stars_count} | Forks: {forks_count} | Issues: {open_issues_count} | Branch: {default_branch}"
 
 - name: freesound
   engine_type: custom
@@ -1227,6 +1376,7 @@
     require_api_key: true
     results: JSON
 
+
 - name: frinkiac
   engine_type: custom
   module: Searex.Engines.Frinkiac
@@ -1242,6 +1392,7 @@
     use_official_api: false
     require_api_key: false
     results: JSON
+
 
 - name: fyyd
   engine_type: custom
@@ -1260,6 +1411,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: geizhals
   engine_type: custom
   module: Searex.Engines.Geizhals
@@ -1276,6 +1428,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: genius
   engine_type: custom
@@ -1294,9 +1447,9 @@
     require_api_key: false
     results: JSON
 
+
 - name: git_hub
-  engine_type: custom
-  module: Searex.Engines.GitHub
+  engine_type: json_engine
   shortcut: gh
   categories: [it, repositories]
   tags: [it, repositories, github]
@@ -1310,6 +1463,17 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://api.github.com/search/repositories?q={query}&sort=stars&order=desc&per_page=30&page={pageno}"
+  headers:
+    accept: "application/vnd.github.v3+json"
+  results_query: items
+  url_query: html_url
+  title_query: full_name
+  content_query: description
+  author_query: owner/login
+  published_date_query: created_at
+  published_date_format: iso8601
+  metadata_template: "Language: {language} | Stars: {stargazers_count} | Forks: {forks_count} | Issues: {open_issues_count}"
 
 - name: git_hub_code
   engine_type: custom
@@ -1334,9 +1498,9 @@
     ghc_strip_new_lines: true
     ghc_strip_whitespace: false
 
+
 - name: git_lab
-  engine_type: custom
-  module: Searex.Engines.GitLab
+  engine_type: json_engine
   shortcut: gl
   disabled: true
   categories: [it, repositories]
@@ -1353,6 +1517,14 @@
     results: JSON
   extra:
     base_url: "https://gitlab.com"
+  search_url: "https://gitlab.com/api/v4/projects?search={query}&order_by=stars&sort=desc&per_page=20&page={pageno}&simple=true"
+  url_query: web_url
+  title_query: path_with_namespace
+  content_query: description
+  author_query: namespace/name
+  published_date_query: created_at
+  published_date_format: iso8601
+  metadata_template: "Branch: {default_branch} | Stars: {star_count} | Forks: {forks_count} | Issues: {open_issues_count} | Visibility: {visibility}"
 
 - name: gitbook
   engine_type: custom
@@ -1369,9 +1541,9 @@
     require_api_key: false
     results: HTML
 
+
 - name: gitea
-  engine_type: custom
-  module: Searex.Engines.Gitea
+  engine_type: json_engine
   shortcut: cb
   disabled: true
   categories: [it, repositories]
@@ -1388,6 +1560,15 @@
     results: JSON
   extra:
     base_url: "https://codeberg.org"
+  search_url: "https://gitea.com/api/v1/repos/search?q={query}&sort=stars&order=desc&limit=30&page={pageno}"
+  results_query: data
+  url_query: html_url
+  title_query: full_name
+  content_query: description
+  author_query: owner/login
+  published_date_query: created_at
+  published_date_format: iso8601
+  metadata_template: "Language: {language} | Stars: {stars_count} | Forks: {forks_count} | Issues: {open_issues_count}"
 
 - name: gitea.com
   engine_type: custom
@@ -1397,9 +1578,9 @@
   extra:
     base_url: "https://gitea.com"
 
+
 - name: gogs
-  engine_type: custom
-  module: Searex.Engines.Gogs
+  engine_type: json_engine
   categories: [it, repositories]
   tags: [it, repositories, gogs]
   paging: true
@@ -1412,6 +1593,15 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://try.gogs.io/api/v1/repos/search?q={query}&sort=stars&order=desc&limit=30&page={pageno}"
+  results_query: data
+  url_query: html_url
+  title_query: full_name
+  content_query: description
+  author_query: owner/login
+  published_date_query: created_at
+  published_date_format: iso8601
+  metadata_template: "Language: {language} | Stars: {stars_count} | Forks: {forks_count} | Issues: {open_issues_count} | Branch: {default_branch}"
 
 - name: goodreads
   engine_type: custom
@@ -1429,6 +1619,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: google
   engine_type: custom
@@ -1448,6 +1639,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: google play apps
   engine_type: custom
   module: Searex.Engines.GooglePlay
@@ -1457,6 +1649,7 @@
   tags: [files, apps]
   extra:
     play_categ: apps
+
 
 - name: google play movies
   engine_type: custom
@@ -1468,10 +1661,12 @@
   extra:
     play_categ: movies
 
+
 - name: google scholar
   engine_type: custom
   module: Searex.Engines.GoogleScholar
   shortcut: gos
+
 
 - name: google_play
   engine_type: custom
@@ -1491,6 +1686,7 @@
   extra:
     play_categ: apps
 
+
 - name: google_scholar
   engine_type: custom
   module: Searex.Engines.GoogleScholar
@@ -1508,6 +1704,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: habrahabr
   engine_type: html_engine
@@ -1530,6 +1727,7 @@
   title_xpath: ".//a[@class=\"tm-title__link\"]"
   content_xpath: ".//div[contains(@class, \"article-formatted-body\")]"
 
+
 - name: hacker_news
   engine_type: custom
   module: Searex.Engines.HackerNews
@@ -1548,6 +1746,7 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+
 
 - name: hex
   engine_type: custom
@@ -1570,6 +1769,7 @@
     page_size: 10
     sort_criteria: recent_downloads
 
+
 - name: hoogle
   engine_type: html_engine
   shortcut: ho
@@ -1589,9 +1789,9 @@
   content_xpath: ".//div[@class=\"from\"]"
   page_size: 20
 
+
 - name: huggingface
-  engine_type: custom
-  module: Searex.Engines.Huggingface
+  engine_type: json_engine
   shortcut: hf
   disabled: true
   categories: [it]
@@ -1605,32 +1805,48 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://huggingface.co/api/models?search={query}&direction=-1"
+  url_template: "https://huggingface.co/{id}"
+  title_query: id
+  published_date_query: createdAt
+  published_date_format: iso8601
+  metadata_template: "Downloads: {downloads} | Likes: {likes}"
 
 - name: huggingface datasets
-  engine_type: custom
-  module: Searex.Engines.Huggingface
+  engine_type: json_engine
   shortcut: hfd
   disabled: true
-  extra:
-    huggingface_endpoint: datasets
+  search_url: "https://huggingface.co/api/datasets?search={query}&direction=-1"
+  url_template: "https://huggingface.co/datasets/{id}"
+  title_query: id
+  published_date_query: createdAt
+  published_date_format: iso8601
+  metadata_template: "Downloads: {downloads} | Likes: {likes}"
 
 - name: huggingface spaces
-  engine_type: custom
-  module: Searex.Engines.Huggingface
+  engine_type: json_engine
   shortcut: hfs
   disabled: true
-  extra:
-    huggingface_endpoint: spaces
+  search_url: "https://huggingface.co/api/spaces?search={query}&direction=-1"
+  url_template: "https://huggingface.co/spaces/{id}"
+  title_query: id
+  published_date_query: createdAt
+  published_date_format: iso8601
+  metadata_template: "Downloads: {downloads} | Likes: {likes}"
 
 - name: il post
-  engine_type: custom
-  module: Searex.Engines.IlPost
+  engine_type: json_engine
   shortcut: pst
   disabled: true
+  search_url: "https://api.ilpost.org/search/api/site_search/?qs={query}&pg={pageno}&sort=date_d&filters=ctype:articoli"
+  results_query: docs
+  url_query: link
+  title_query: title
+  content_query: summary
+  thumbnail_query: image
 
 - name: il_post
-  engine_type: custom
-  module: Searex.Engines.IlPost
+  engine_type: json_engine
   shortcut: pst
   disabled: true
   categories: [news]
@@ -1645,6 +1861,12 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://api.ilpost.org/search/api/site_search/?qs={query}&pg={pageno}&sort=date_d&filters=ctype:articoli"
+  results_query: docs
+  url_query: link
+  title_query: title
+  content_query: summary
+  thumbnail_query: image
 
 - name: imdb
   engine_type: custom
@@ -1662,6 +1884,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: imgur
   engine_type: custom
@@ -1682,6 +1905,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: ina
   engine_type: custom
   module: Searex.Engines.Ina
@@ -1700,9 +1924,9 @@
     require_api_key: false
     results: HTML
 
+
 - name: internet_archive
-  engine_type: custom
-  module: Searex.Engines.InternetArchive
+  engine_type: json_engine
   categories: [general]
   tags: [archive, web, history]
   paging: true
@@ -1715,6 +1939,11 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://archive.org/advancedsearch.php?q={query}&output=json&rows=20&page={pageno}"
+  results_query: response/docs
+  url_template: "https://archive.org/details/{identifier}"
+  title_query: title
+  content_query: description
 
 - name: invidious
   engine_type: custom
@@ -1732,6 +1961,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: ipernity
   engine_type: custom
   module: Searex.Engines.Ipernity
@@ -1748,6 +1978,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: iqiyi
   engine_type: custom
@@ -1767,6 +1998,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: jisho
   engine_type: custom
   module: Searex.Engines.Jisho
@@ -1783,6 +2015,7 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+
 
 - name: kickass
   engine_type: custom
@@ -1803,6 +2036,7 @@
   extra:
     base_url: ["https://kickasstorrents.to", "https://kickasstorrents.cr", "https://kickasstorrent.cr", "https://kickass.sx", "https://kat.am"]
 
+
 - name: lastfm
   engine_type: custom
   module: Searex.Engines.Lastfm
@@ -1819,9 +2053,9 @@
     require_api_key: false
     results: HTML
 
+
 - name: lemmy
-  engine_type: custom
-  module: Searex.Engines.Lemmy
+  engine_type: json_engine
   shortcut: leco
   categories: [social media]
   tags: [social, fediverse]
@@ -1837,40 +2071,118 @@
     results: JSON
   extra:
     lemmy_type: Communities
+  search_url: "https://lemmy.ml/api/v3/search?q={query}&page={pageno}&limit=20&type_=Communities&sort=TopAll"
+  results_query: communities
+  url_query: community/actor_id
+  title_query: community/title
+  content_query: community/description
 
 - name: lemmy comments
-  engine_type: custom
-  module: Searex.Engines.Lemmy
+  engine_type: json_engine
   shortcut: lecom
+  categories: [social media]
+  tags: [social, fediverse]
+  paging: true
+  results_per_page: 20
+  max_page: 10
+  about:
+    website: "https://join-lemmy.org/"
+    wikidata_id: Q84777032
+    official_api_documentation: "https://join-lemmy.org/docs/en/contributors/04-api.html"
+    use_official_api: true
+    require_api_key: false
+    results: JSON
   extra:
     lemmy_type: Comments
+  search_url: "https://lemmy.ml/api/v3/search?q={query}&page={pageno}&limit=20&type_=Comments&sort=TopAll"
+  results_query: comments
+  url_query: comment/ap_id
+  title_query: post/name
+  content_query: comment/content
+  author_query: creator/name
+  published_date_query: comment/published
+  published_date_format: iso8601
 
 - name: lemmy communities
-  engine_type: custom
-  module: Searex.Engines.Lemmy
+  engine_type: json_engine
   shortcut: leco
+  categories: [social media]
+  tags: [social, fediverse]
+  paging: true
+  results_per_page: 20
+  max_page: 10
+  about:
+    website: "https://join-lemmy.org/"
+    wikidata_id: Q84777032
+    official_api_documentation: "https://join-lemmy.org/docs/en/contributors/04-api.html"
+    use_official_api: true
+    require_api_key: false
+    results: JSON
   extra:
     lemmy_type: Communities
+  search_url: "https://lemmy.ml/api/v3/search?q={query}&page={pageno}&limit=20&type_=Communities&sort=TopAll"
+  results_query: communities
+  url_query: community/actor_id
+  title_query: community/title
+  content_query: community/description
 
 - name: lemmy posts
-  engine_type: custom
-  module: Searex.Engines.Lemmy
+  engine_type: json_engine
   shortcut: lepo
+  categories: [social media]
+  tags: [social, fediverse]
+  paging: true
+  results_per_page: 20
+  max_page: 10
+  about:
+    website: "https://join-lemmy.org/"
+    wikidata_id: Q84777032
+    official_api_documentation: "https://join-lemmy.org/docs/en/contributors/04-api.html"
+    use_official_api: true
+    require_api_key: false
+    results: JSON
   extra:
     lemmy_type: Posts
+  search_url: "https://lemmy.ml/api/v3/search?q={query}&page={pageno}&limit=20&type_=Posts&sort=TopAll"
+  results_query: posts
+  url_query: post/ap_id
+  title_query: post/name
+  content_query: post/body
+  thumbnail_query: post/thumbnail_url
+  author_query: creator/name
+  published_date_query: post/published
+  published_date_format: iso8601
+  metadata_template: "Community: {community/name}"
 
 - name: lemmy users
-  engine_type: custom
-  module: Searex.Engines.Lemmy
+  engine_type: json_engine
   shortcut: leus
+  categories: [social media]
+  tags: [social, fediverse]
+  paging: true
+  results_per_page: 20
+  max_page: 10
+  about:
+    website: "https://join-lemmy.org/"
+    wikidata_id: Q84777032
+    official_api_documentation: "https://join-lemmy.org/docs/en/contributors/04-api.html"
+    use_official_api: true
+    require_api_key: false
+    results: JSON
   extra:
     lemmy_type: Users
+  search_url: "https://lemmy.ml/api/v3/search?q={query}&page={pageno}&limit=20&type_=Users&sort=TopAll"
+  results_query: users
+  url_query: person/actor_id
+  title_query: person/display_name
+  content_query: person/bio
 
 - name: lib.rs
   engine_type: custom
   module: Searex.Engines.LibRs
   shortcut: lrs
   disabled: true
+
 
 - name: lib_rs
   engine_type: custom
@@ -1887,6 +2199,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: library genesis
   engine_type: html_engine
@@ -1906,13 +2219,29 @@
   title_xpath: "//a[contains(@href,\"book/\")]/text()[1]"
   content_xpath: "//td/a[1][contains(@href,\"=author\")]/text()"
 
+
 - name: library of congress
-  engine_type: custom
-  module: Searex.Engines.Loc
+  engine_type: json_engine
   shortcut: loc
   disabled: true
   categories: [images]
   tags: [images]
+  paging: true
+  results_per_page: 20
+  max_page: 10
+  about:
+    website: "https://www.loc.gov"
+    wikidata_id: Q131454
+    official_api_documentation: "https://www.loc.gov/apis/"
+    use_official_api: true
+    require_api_key: false
+    results: JSON
+  search_url: "https://www.loc.gov/search/?q={query}&fo=json&sp={pageno}"
+  results_query: results
+  url_query: url
+  title_query: title
+  content_query: description
+  thumbnail_query: image/url
 
 - name: library_genesis
   engine_type: custom
@@ -1937,6 +2266,7 @@
     title_xpath: "//a[contains(@href,\"book/\")]/text()[1]"
     url_xpath: "//a[contains(@href,\"book/index.php?md5\")]/@href"
 
+
 - name: libretranslate
   engine_type: custom
   module: Searex.Engines.Libretranslate
@@ -1955,6 +2285,7 @@
   extra:
     base_url: ["https://libretranslate.com/translate"]
 
+
 - name: lingva
   engine_type: custom
   module: Searex.Engines.Lingva
@@ -1969,6 +2300,7 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+
 
 - name: livespace
   engine_type: custom
@@ -1986,6 +2318,7 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+
 
 - name: lobste.rs
   engine_type: html_engine
@@ -2006,6 +2339,7 @@
   title_xpath: ".//a[@class=\"u-url\"]"
   content_xpath: ".//a[@class=\"domain\"]"
 
+
 - name: loc
   engine_type: custom
   module: Searex.Engines.Loc
@@ -2024,6 +2358,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: mankier
   engine_type: json_engine
   shortcut: man
@@ -2041,6 +2376,7 @@
   title_query: name
   content_query: description
 
+
 - name: marginalia
   engine_type: custom
   module: Searex.Engines.Marginalia
@@ -2056,6 +2392,7 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+
 
 - name: mastodon
   engine_type: custom
@@ -2076,6 +2413,7 @@
     base_url: "https://mastodon.social"
     mastodon_type: accounts
 
+
 - name: mastodon hashtags
   engine_type: custom
   module: Searex.Engines.Mastodon
@@ -2083,6 +2421,7 @@
   extra:
     base_url: "https://mastodon.social"
     mastodon_type: hashtags
+
 
 - name: mastodon users
   engine_type: custom
@@ -2092,11 +2431,13 @@
     base_url: "https://mastodon.social"
     mastodon_type: accounts
 
+
 - name: material icons
   engine_type: custom
   module: Searex.Engines.MaterialIcons
   shortcut: mi
   disabled: true
+
 
 - name: material_icons
   engine_type: custom
@@ -2113,6 +2454,7 @@
     use_official_api: false
     require_api_key: false
     results: JSON
+
 
 - name: mdn
   engine_type: json_engine
@@ -2133,11 +2475,13 @@
   title_query: title
   content_query: summary
 
+
 - name: media.ccc.de
   engine_type: custom
   module: Searex.Engines.CccMedia
   shortcut: c3tv
   disabled: true
+
 
 - name: mediathekviewweb
   engine_type: custom
@@ -2156,6 +2500,7 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+
 
 - name: metacpan
   engine_type: custom
@@ -2177,11 +2522,13 @@
   extra:
     number_of_results: 20
 
+
 - name: microsoft learn
   engine_type: custom
   module: Searex.Engines.MicrosoftLearn
   shortcut: msl
   disabled: true
+
 
 - name: microsoft_learn
   engine_type: custom
@@ -2200,6 +2547,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: mixcloud
   engine_type: custom
   module: Searex.Engines.Mixcloud
@@ -2216,6 +2564,7 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+
 
 - name: mojeek
   engine_type: custom
@@ -2236,6 +2585,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: mojeek images
   engine_type: custom
   module: Searex.Engines.Mojeek
@@ -2247,6 +2597,7 @@
     paging: false
     search_type: images
 
+
 - name: mojeek news
   engine_type: custom
   module: Searex.Engines.Mojeek
@@ -2257,6 +2608,7 @@
   extra:
     paging: false
     search_type: news
+
 
 - name: moviepilot
   engine_type: custom
@@ -2274,6 +2626,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: mullvad_leta
   engine_type: custom
   module: Searex.Engines.MullvadLeta
@@ -2287,6 +2640,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: mwmbl
   engine_type: custom
@@ -2303,6 +2657,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: mymemory
   engine_type: custom
   module: Searex.Engines.Mymemory
@@ -2316,6 +2671,7 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+
 
 - name: naver
   engine_type: custom
@@ -2335,6 +2691,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: naver images
   engine_type: custom
   module: Searex.Engines.Naver
@@ -2344,6 +2701,7 @@
   tags: [images]
   extra:
     naver_category: images
+
 
 - name: naver news
   engine_type: custom
@@ -2355,6 +2713,7 @@
   extra:
     naver_category: news
 
+
 - name: naver videos
   engine_type: custom
   module: Searex.Engines.Naver
@@ -2364,6 +2723,7 @@
   tags: [videos]
   extra:
     naver_category: videos
+
 
 - name: ninegag
   engine_type: custom
@@ -2379,6 +2739,7 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+
 
 - name: npm
   engine_type: custom
@@ -2399,9 +2760,9 @@
     require_api_key: false
     results: JSON
 
+
 - name: npms
-  engine_type: custom
-  module: Searex.Engines.Npms
+  engine_type: json_engine
   categories: [it, packages]
   tags: [it, packages, javascript]
   paging: true
@@ -2414,6 +2775,17 @@
     use_official_api: false
     require_api_key: false
     results: JSON
+  search_url: "https://api.npms.io/v2/search?q={query}&size=25&from={pageno}"
+  page_size: 25
+  first_page_num: 0
+  results_query: results
+  url_query: package/links/npm
+  title_query: package/name
+  content_query: package/description
+  author_query: package/author/name
+  published_date_query: package/date
+  published_date_format: iso8601
+  metadata_template: "v{package/version} by {package/author/name}"
 
 - name: nyaa
   engine_type: custom
@@ -2430,6 +2802,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: odysee
   engine_type: custom
@@ -2449,6 +2822,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: ollama
   engine_type: custom
   module: Searex.Engines.Ollama
@@ -2465,6 +2839,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: onesearch
   engine_type: custom
   module: Searex.Engines.Onesearch
@@ -2479,9 +2854,9 @@
     require_api_key: false
     results: HTML
 
+
 - name: openaire
-  engine_type: custom
-  module: Searex.Engines.Openaire
+  engine_type: json_engine
   categories: [science]
   tags: [science, research, academic]
   paging: true
@@ -2494,6 +2869,11 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://api.openaire.eu/search/publications?keywords={query}&page={pageno}&size=10&format=json"
+  results_query: response/results/result
+  url_query: metadata/oaf:entity/oaf:result/pid/$
+  title_query: metadata/oaf:entity/oaf:result/title/$
+  content_query: metadata/oaf:entity/oaf:result/description/$
 
 - name: openairedatasets
   engine_type: json_engine
@@ -2516,6 +2896,7 @@
   content_query: "metadata/oaf:entity/oaf:result/description/$"
   content_html_to_text: true
 
+
 - name: openairepublications
   engine_type: json_engine
   shortcut: oap
@@ -2537,6 +2918,7 @@
   content_query: "metadata/oaf:entity/oaf:result/description/$"
   content_html_to_text: true
 
+
 - name: openclipart
   engine_type: custom
   module: Searex.Engines.Openclipart
@@ -2555,9 +2937,9 @@
     require_api_key: false
     results: HTML
 
+
 - name: openlibrary
-  engine_type: custom
-  module: Searex.Engines.Openlibrary
+  engine_type: json_engine
   shortcut: ol
   disabled: true
   timeout: 10
@@ -2573,6 +2955,14 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://openlibrary.org/search.json?q={query}&page={pageno}&limit=20"
+  results_query: docs
+  url_query: key
+  url_prefix: "https://openlibrary.org"
+  title_query: title
+  metadata_template: "({first_publish_year})"
+  thumbnail_query: cover_i
+  thumbnail_prefix: "https://covers.openlibrary.org/b/id/"
 
 - name: openrepos
   engine_type: html_engine
@@ -2592,6 +2982,7 @@
   title_xpath: "//li[@class=\"search-result\"]//h3[@class=\"title\"]/a"
   content_xpath: "//li[@class=\"search-result\"]//div[@class=\"search-snippet-info\"]//p[@class=\"search-snippet\"]"
 
+
 - name: opensemantic
   engine_type: custom
   module: Searex.Engines.Opensemantic
@@ -2606,6 +2997,7 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+
 
 - name: openstreetmap
   engine_type: custom
@@ -2623,6 +3015,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: openverse
   engine_type: custom
   module: Searex.Engines.Openverse
@@ -2638,6 +3031,7 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+
 
 - name: packagist
   engine_type: json_engine
@@ -2660,9 +3054,9 @@
   title_query: name
   content_query: description
 
+
 - name: peertube
-  engine_type: custom
-  module: Searex.Engines.Peertube
+  engine_type: json_engine
   shortcut: ptb
   disabled: true
   timeout: 6.0
@@ -2679,6 +3073,18 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://sepiasearch.org/api/v1/search/videos?search={query}&searchTarget=search-index&resultType=videos&start={pageno}&count=10&sort=-match&nsfw=false"
+  page_size: 10
+  first_page_num: 0
+  results_query: data
+  url_query: url
+  title_query: name
+  content_query: description
+  content_html_to_text: true
+  thumbnail_query: thumbnailUrl
+  author_query: channel/displayName
+  published_date_query: publishedAt
+  published_date_format: iso8601
 
 - name: photon
   engine_type: custom
@@ -2695,6 +3101,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: "pi-hole.community"
   engine_type: custom
   module: Searex.Engines.Discourse
@@ -2704,6 +3111,7 @@
   tags: [it, "q&a"]
   extra:
     base_url: "https://discourse.pi-hole.net"
+
 
 - name: pinterest
   engine_type: custom
@@ -2721,6 +3129,7 @@
     use_official_api: false
     require_api_key: false
     results: JSON
+
 
 - name: piped
   engine_type: custom
@@ -2744,6 +3153,7 @@
     frontend_url: "https://srv.piped.video"
     piped_filter: videos
 
+
 - name: piped.music
   engine_type: custom
   module: Searex.Engines.Piped
@@ -2753,6 +3163,7 @@
   tags: [music]
   extra:
     piped_filter: music_songs
+
 
 - name: piratebay
   engine_type: custom
@@ -2772,9 +3183,9 @@
   extra:
     url: "https://thepiratebay.org/"
 
+
 - name: pixabay
-  engine_type: custom
-  module: Searex.Engines.Pixabay
+  engine_type: json_engine
   shortcut: pixi
   disabled: true
   categories: [images]
@@ -2789,32 +3200,53 @@
     use_official_api: true
     require_api_key: true
     results: JSON
-  extra:
-    pixabay_type: images
+  search_url: "https://pixabay.com/api/?key={api_key}&q={query}&page={pageno}&per_page=20&safesearch=false"
+  results_query: hits
+  result_type: image
+  url_query: pageURL
+  title_query: tags
+  img_src_query: largeImageURL
+  thumbnail_query: previewURL
+  width_query: imageWidth
+  height_query: imageHeight
+  metadata_template: "Views: {views} | Downloads: {downloads}"
 
 - name: pixabay images
-  engine_type: custom
-  module: Searex.Engines.Pixabay
+  engine_type: json_engine
   shortcut: pixi
   disabled: true
   categories: [images]
   tags: [images]
-  extra:
-    pixabay_type: images
+  search_url: "https://pixabay.com/api/?key={api_key}&q={query}&page={pageno}&per_page=20&safesearch=false&image_type=photo"
+  results_query: hits
+  result_type: image
+  url_query: pageURL
+  title_query: tags
+  img_src_query: largeImageURL
+  thumbnail_query: previewURL
+  width_query: imageWidth
+  height_query: imageHeight
+  metadata_template: "Views: {views} | Downloads: {downloads}"
 
 - name: pixabay videos
-  engine_type: custom
-  module: Searex.Engines.Pixabay
+  engine_type: json_engine
   shortcut: pixv
   disabled: true
   categories: [videos]
   tags: [videos]
-  extra:
-    pixabay_type: videos
+  search_url: "https://pixabay.com/api/videos/?key={api_key}&q={query}&page={pageno}&per_page=20&safesearch=false"
+  results_query: hits
+  result_type: image
+  url_query: pageURL
+  title_query: tags
+  img_src_query: videos/large/url
+  thumbnail_query: videos/tiny/url
+  width_query: videos/large/width
+  height_query: videos/large/height
+  metadata_template: "Views: {views} | Downloads: {downloads}"
 
 - name: podcastindex
-  engine_type: custom
-  module: Searex.Engines.Podcastindex
+  engine_type: json_engine
   shortcut: podcast
   tags: [podcast, audio]
   results_per_page: 20
@@ -2824,6 +3256,15 @@
     use_official_api: false
     require_api_key: false
     results: JSON
+  search_url: "https://podcastindex.org/api/search/byterm?q={query}"
+  results_query: feeds
+  url_query: link
+  title_query: title
+  content_query: description
+  thumbnail_query: image
+  published_date_query: newestItemPubdate
+  published_date_format: unix_timestamp
+  metadata_template: "{author}, {episodeCount} episodes"
 
 - name: presearch
   engine_type: custom
@@ -2845,6 +3286,7 @@
   extra:
     search_type: search
 
+
 - name: presearch images
   engine_type: custom
   module: Searex.Engines.Presearch
@@ -2855,6 +3297,7 @@
   tags: [images, web]
   extra:
     search_type: images
+
 
 - name: presearch news
   engine_type: custom
@@ -2867,6 +3310,7 @@
   extra:
     search_type: news
 
+
 - name: presearch videos
   engine_type: custom
   module: Searex.Engines.Presearch
@@ -2877,6 +3321,7 @@
   tags: [general, web]
   extra:
     search_type: videos
+
 
 - name: pub.dev
   engine_type: html_engine
@@ -2898,6 +3343,7 @@
   content_xpath: "./div/div/div[contains(@class,\"packages-description\")]/span"
   first_page_num: 1
 
+
 - name: pubmed
   engine_type: custom
   module: Searex.Engines.Pubmed
@@ -2915,6 +3361,7 @@
     require_api_key: false
     results: XML
 
+
 - name: py_pi
   engine_type: custom
   module: Searex.Engines.PyPI
@@ -2931,6 +3378,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: qwant
   engine_type: custom
@@ -2951,6 +3399,7 @@
   extra:
     qwant_categ: web
 
+
 - name: qwant images
   engine_type: custom
   module: Searex.Engines.Qwant
@@ -2959,6 +3408,7 @@
   tags: [images, web]
   extra:
     qwant_categ: images
+
 
 - name: qwant news
   engine_type: custom
@@ -2969,6 +3419,7 @@
   extra:
     qwant_categ: news
 
+
 - name: qwant videos
   engine_type: custom
   module: Searex.Engines.Qwant
@@ -2978,10 +3429,12 @@
   extra:
     qwant_categ: videos
 
+
 - name: radio browser
   engine_type: custom
   module: Searex.Engines.RadioBrowser
   shortcut: rb
+
 
 - name: radio_browser
   engine_type: custom
@@ -3000,6 +3453,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: recoll
   engine_type: custom
   module: Searex.Engines.Recoll
@@ -3013,6 +3467,7 @@
     use_official_api: false
     require_api_key: false
     results: JSON
+
 
 - name: reddit
   engine_type: custom
@@ -3035,6 +3490,7 @@
   extra:
     page_size: 25
 
+
 - name: repology
   engine_type: custom
   module: Searex.Engines.Repology
@@ -3052,6 +3508,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: reuters
   engine_type: custom
   module: Searex.Engines.Reuters
@@ -3068,6 +3525,7 @@
     use_official_api: false
     require_api_key: false
     results: JSON
+
 
 - name: right dao
   engine_type: html_engine
@@ -3088,6 +3546,7 @@
   content_xpath: .
   page_size: 12
 
+
 - name: rottentomatoes
   engine_type: custom
   module: Searex.Engines.Rottentomatoes
@@ -3104,6 +3563,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: ruby_gems
   engine_type: custom
   module: Searex.Engines.Packages.RubyGems
@@ -3119,6 +3579,7 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+
 
 - name: rubygems
   engine_type: html_engine
@@ -3142,6 +3603,7 @@
   suggestion_xpath: "/html/body/main/div/div[@class=\"search__suggestions\"]/p/a"
   first_page_num: 1
 
+
 - name: rumble
   engine_type: custom
   module: Searex.Engines.Rumble
@@ -3161,15 +3623,20 @@
   extra:
     base_url: "https://rumble.com/"
 
+
 - name: searchcode code
-  engine_type: custom
-  module: Searex.Engines.SearchcodeCode
+  engine_type: json_engine
   shortcut: scc
   disabled: true
+  search_url: "https://searchcode.com/api/codesearch_I/?q={query}"
+  results_query: results
+  url_query: url
+  title_query: name
+  content_query: repo
+  metadata_template: "Filename: {filename}"
 
 - name: searchcode_code
-  engine_type: custom
-  module: Searex.Engines.SearchcodeCode
+  engine_type: json_engine
   shortcut: scc
   disabled: true
   categories: [it]
@@ -3182,6 +3649,12 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://searchcode.com/api/codesearch_I/?q={query}"
+  results_query: results
+  url_query: url
+  title_query: name
+  content_query: repo
+  metadata_template: "Filename: {filename}"
 
 - name: searchmysite
   engine_type: html_engine
@@ -3197,6 +3670,7 @@
   url_xpath: ".//a[contains(@class,'result-link')]/@href"
   title_xpath: ".//span[contains(@class,'result-title-txt')]/text()"
   content_xpath: "./p[@id='result-hightlight']"
+
 
 - name: searx_engine
   engine_type: custom
@@ -3215,9 +3689,9 @@
     require_api_key: false
     results: JSON
 
+
 - name: searxng_json
-  engine_type: custom
-  module: Searex.Engines.SearxngJson
+  engine_type: json_engine
   categories: [general, web]
   tags: [general, web]
   paging: true
@@ -3230,6 +3704,11 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://gitdeem-searxng.hf.space/search?q={query}&format=json&pageno={pageno}"
+  results_query: results
+  url_query: url
+  title_query: title
+  content_query: content
 
 - name: selfhst
   engine_type: custom
@@ -3247,16 +3726,19 @@
     require_api_key: false
     results: JSON
 
+
 - name: selfhst icons
   engine_type: custom
   module: Searex.Engines.Selfhst
   shortcut: si
   disabled: true
 
+
 - name: semantic scholar
   engine_type: custom
   module: Searex.Engines.SemanticScholar
   shortcut: se
+
 
 - name: semantic_scholar
   engine_type: custom
@@ -3275,9 +3757,9 @@
     require_api_key: false
     results: JSON
 
+
 - name: sepiasearch
-  engine_type: custom
-  module: Searex.Engines.Sepiasearch
+  engine_type: json_engine
   shortcut: sep
   categories: [videos]
   tags: [videos, peertube]
@@ -3291,6 +3773,16 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://sepiasearch.org/api/v1/search/videos?search={query}&start={pageno}&count=10&sort=-match"
+  page_size: 10
+  first_page_num: 0
+  results_query: data
+  url_query: url
+  title_query: name
+  content_query: description
+  content_html_to_text: true
+  thumbnail_query: thumbnailUrl
+  author_query: account/displayName
 
 - name: seznam
   engine_type: custom
@@ -3308,6 +3800,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: solidtorrents
   engine_type: custom
@@ -3327,6 +3820,7 @@
   extra:
     base_url: ["https://solidtorrents.to", "https://bitsearch.to"]
 
+
 - name: soundcloud
   engine_type: custom
   module: Searex.Engines.Soundcloud
@@ -3342,6 +3836,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: sourcehut
   engine_type: custom
@@ -3361,6 +3856,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: spotify
   engine_type: custom
   module: Searex.Engines.Spotify
@@ -3376,6 +3872,7 @@
     use_official_api: true
     require_api_key: true
     results: JSON
+
 
 - name: springer
   engine_type: custom
@@ -3398,6 +3895,7 @@
   extra:
     api_key: 
 
+
 - name: springer nature
   engine_type: custom
   module: Searex.Engines.Springer
@@ -3407,9 +3905,9 @@
   extra:
     api_key: 
 
+
 - name: stack_exchange
-  engine_type: custom
-  module: Searex.Engines.StackExchange
+  engine_type: json_engine
   shortcut: st
   categories: [it]
   tags: [it, qa, stackoverflow]
@@ -3423,8 +3921,16 @@
     use_official_api: true
     require_api_key: false
     results: JSON
-  extra:
-    api_site: stackoverflow
+  search_url: "https://api.stackexchange.com/2.3/search/advanced?q={query}&page={pageno}&pagesize=20&order=desc&sort=relevance&site=stackoverflow"
+  results_query: items
+  url_query: link
+  title_query: title
+  title_html_to_text: true
+  content_query: body_markdown
+  author_query: owner/display_name
+  published_date_query: creation_date
+  published_date_format: unix_timestamp
+  metadata_template: "Score: {score} | Answers: {answer_count}"
 
 - name: startpage
   engine_type: custom
@@ -3445,6 +3951,7 @@
   extra:
     startpage_categ: web
 
+
 - name: startpage images
   engine_type: custom
   module: Searex.Engines.Startpage
@@ -3454,6 +3961,7 @@
   extra:
     startpage_categ: images
 
+
 - name: startpage news
   engine_type: custom
   module: Searex.Engines.Startpage
@@ -3462,6 +3970,7 @@
   tags: [news, web]
   extra:
     startpage_categ: news
+
 
 - name: steam
   engine_type: custom
@@ -3477,6 +3986,7 @@
     use_official_api: false
     require_api_key: false
     results: JSON
+
 
 - name: stract
   engine_type: custom
@@ -3494,6 +4004,7 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+
 
 - name: svgrepo
   engine_type: custom
@@ -3514,9 +4025,9 @@
     require_api_key: false
     results: HTML
 
+
 - name: tagesschau
-  engine_type: custom
-  module: Searex.Engines.Tagesschau
+  engine_type: json_engine
   shortcut: ts
   disabled: true
   categories: [news]
@@ -3532,6 +4043,14 @@
     results: JSON
   extra:
     use_source_url: true
+  search_url: "https://www.tagesschau.de/api2u/search?searchText={query}&pageSize=10&resultPage={pageno}"
+  page_size: 1
+  first_page_num: 0
+  results_query: searchResults
+  url_query: shareURL
+  title_query: title
+  content_query: firstSentence
+  thumbnail_query: teaserImage/imageVariants/16x9-256
 
 - name: tineye
   engine_type: custom
@@ -3552,19 +4071,21 @@
     require_api_key: false
     results: HTML
 
+
 - name: tmdb
-  engine_type: html_engine
+  engine_type: json_engine
   shortcut: tm
   disabled: true
   categories: [movies]
   tags: [movies]
   paging: true
-  search_url: "https://www.themoviedb.org/search?page={pageno}&query={query}"
-  results_xpath: "//div[contains(@class,\"movie\") or contains(@class,\"tv\")]//div[contains(@class,\"card\")]"
-  url_xpath: ".//div[contains(@class,\"poster\")]/a/@href"
-  title_xpath: ".//div[contains(@class,\"title\")]//h2"
-  content_xpath: ".//div[contains(@class,\"overview\")]"
-  thumbnail_xpath: ".//img/@src"
+  search_url: "https://api.themoviedb.org/3/search/multi?query={query}&page={pageno}&api_key="
+  results_query: results
+  url_template: "https://www.themoviedb.org/{media_type}/{id}"
+  title_query: title
+  content_query: overview
+  thumbnail_query: poster_path
+  thumbnail_prefix: "https://image.tmdb.org/t/p/w185"
 
 - name: tootfinder
   engine_type: custom
@@ -3581,6 +4102,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: torch
   engine_type: html_engine
   shortcut: tch
@@ -3592,6 +4114,7 @@
   url_xpath: "./td[2]/a"
   title_xpath: "./td[2]/b"
   content_xpath: "./td[2]/small"
+
 
 - name: torznab
   engine_type: custom
@@ -3614,6 +4137,7 @@
     show_torrent_files: false
     torznab_categories: [2000, 5000]
 
+
 - name: twitter
   engine_type: custom
   module: Searex.Engines.Twitter
@@ -3628,6 +4152,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: unsplash
   engine_type: custom
@@ -3646,6 +4171,7 @@
     require_api_key: false
     results: JSON
 
+
 - name: vimeo
   engine_type: custom
   module: Searex.Engines.Vimeo
@@ -3663,6 +4189,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: voidlinux
   engine_type: custom
   module: Searex.Engines.Voidlinux
@@ -3679,9 +4206,9 @@
     require_api_key: false
     results: JSON
 
+
 - name: wallhaven
-  engine_type: custom
-  module: Searex.Engines.Wallhaven
+  engine_type: json_engine
   shortcut: wh
   disabled: true
   categories: [images]
@@ -3695,6 +4222,16 @@
     use_official_api: true
     require_api_key: false
     results: JSON
+  search_url: "https://wallhaven.cc/api/v1/search?q={query}&page={pageno}&purity=110"
+  result_type: image
+  results_query: data
+  url_query: url
+  title_query: id
+  img_src_query: path
+  thumbnail_query: thumbs/small
+  width_query: dimension_x
+  height_query: dimension_y
+  metadata_template: "{resolution} | {file_size} bytes"
 
 - name: wiby
   engine_type: json_engine
@@ -3709,6 +4246,7 @@
   url_query: URL
   title_query: Title
   content_query: Snippet
+
 
 - name: wikibooks
   engine_type: custom
@@ -3731,6 +4269,7 @@
     search_type: text
     weight: 0.5
 
+
 - name: wikicommons
   engine_type: custom
   module: Searex.Engines.Wikicommons
@@ -3750,6 +4289,7 @@
   extra:
     wc_search_type: image
 
+
 - name: wikicommons.audio
   engine_type: custom
   module: Searex.Engines.Wikicommons
@@ -3758,6 +4298,7 @@
   tags: [music]
   extra:
     wc_search_type: audio
+
 
 - name: wikicommons.files
   engine_type: custom
@@ -3768,6 +4309,7 @@
   extra:
     wc_search_type: file
 
+
 - name: wikicommons.images
   engine_type: custom
   module: Searex.Engines.Wikicommons
@@ -3776,6 +4318,7 @@
   tags: [images]
   extra:
     wc_search_type: image
+
 
 - name: wikicommons.videos
   engine_type: custom
@@ -3786,9 +4329,9 @@
   extra:
     wc_search_type: video
 
+
 - name: wikidata
-  engine_type: custom
-  module: Searex.Engines.Wikidata
+  engine_type: json_engine
   shortcut: wd
   categories: [general]
   tags: [general, knowledge]
@@ -3804,6 +4347,12 @@
   extra:
     display_type: ["infobox"]
     weight: 2
+  search_url: "https://www.wikidata.org/w/api.php?action=wbsearchentities&search={query}&language={lang}&limit=20&format=json"
+  results_query: search
+  url_query: concepturi
+  title_query: label
+  content_query: description
+  metadata_template: "{id}"
 
 - name: wikimini
   engine_type: html_engine
@@ -3821,6 +4370,7 @@
   url_xpath: "//li/div[@class=\"mw-search-result-heading\"]/a/@href"
   title_xpath: "//li//div[@class=\"mw-search-result-heading\"]/a"
   content_xpath: "//li/div[@class=\"searchresult\"]"
+
 
 - name: wikipedia
   engine_type: custom
@@ -3840,9 +4390,9 @@
   extra:
     display_type: ["infobox"]
 
+
 - name: wikispecies
-  engine_type: custom
-  module: Searex.Engines.Wikispecies
+  engine_type: json_engine
   shortcut: wsp
   disabled: true
   categories: [science]
@@ -3856,9 +4406,12 @@
     use_official_api: true
     require_api_key: false
     results: JSON
-  extra:
-    base_url: "https://species.wikimedia.org/"
-    search_type: text
+  search_url: "https://species.wikimedia.org/w/api.php?action=query&list=search&srsearch={query}&format=json&srlimit=20"
+  results_query: query/search
+  url_template: "https://species.wikimedia.org/wiki/{title}"
+  title_query: title
+  content_query: snippet
+  content_html_to_text: true
 
 - name: wolframalpha
   engine_type: custom
@@ -3878,6 +4431,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: wordnik
   engine_type: custom
   module: Searex.Engines.Wordnik
@@ -3893,6 +4447,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: woxikon.de synonyme
   engine_type: html_engine
@@ -3911,6 +4466,7 @@
   title_xpath: "//div[@class=\"upper-synonyms\"]/a"
   content_xpath: "//div[@class=\"synonyms-list-group\"]"
 
+
 - name: x337
   engine_type: custom
   module: Searex.Engines.X337
@@ -3926,6 +4482,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: xpath_engine
   engine_type: custom
   module: Searex.Engines.XpathEngine
@@ -3938,6 +4495,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: yacy
   engine_type: custom
@@ -3962,6 +4520,7 @@
     search_mode: global
     search_type: text
 
+
 - name: yacy images
   engine_type: custom
   module: Searex.Engines.Yacy
@@ -3972,6 +4531,7 @@
   tags: [images]
   extra:
     search_type: image
+
 
 - name: yahoo
   engine_type: custom
@@ -3992,6 +4552,7 @@
     require_api_key: false
     results: HTML
 
+
 - name: yandex
   engine_type: custom
   module: Searex.Engines.Yandex
@@ -4011,6 +4572,7 @@
   extra:
     search_type: web
 
+
 - name: yandex images
   engine_type: custom
   module: Searex.Engines.Yandex
@@ -4021,11 +4583,13 @@
   extra:
     search_type: images
 
+
 - name: yandex music
   engine_type: custom
   module: Searex.Engines.YandexMusic
   shortcut: ydm
   disabled: true
+
 
 - name: yandex_music
   engine_type: custom
@@ -4043,6 +4607,7 @@
     use_official_api: false
     require_api_key: false
     results: JSON
+
 
 - name: yep
   engine_type: custom
@@ -4062,6 +4627,7 @@
   extra:
     search_type: web
 
+
 - name: yep images
   engine_type: custom
   module: Searex.Engines.Yep
@@ -4072,6 +4638,7 @@
   extra:
     search_type: images
 
+
 - name: yep news
   engine_type: custom
   module: Searex.Engines.Yep
@@ -4081,6 +4648,7 @@
   tags: [news]
   extra:
     search_type: news
+
 
 - name: yggtorrent
   engine_type: custom
@@ -4095,6 +4663,7 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
 
 - name: youtube
   engine_type: custom
@@ -4112,12 +4681,14 @@
     require_api_key: false
     results: HTML
 
+
 - name: "z-library"
   engine_type: custom
   module: Searex.Engines.Zlibrary
   shortcut: zlib
   disabled: true
   timeout: 7.0
+
 
 - name: zlibrary
   engine_type: custom
@@ -4136,3 +4707,4 @@
     use_official_api: false
     require_api_key: false
     results: HTML
+
